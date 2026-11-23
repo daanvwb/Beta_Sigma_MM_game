@@ -75,6 +75,9 @@ behaves like a real exchange order book.
 - **Volume is always exactly 1.** Every order and every trade is for one
   unit. Once a bid or ask is hit or lifted, it's gone, and the player has to
   submit a new one to stay in the market.
+- **One bid and one ask per player.** A player can have at most one bid and
+  one ask in the book at the same time. Submitting a new bid replaces their
+  current bid, and the same goes for asks.
 - **Prices:** any positive number with **at most 2 decimal places**, so the
   smallest price step is 0.01.
 - **Live book:** the order book shows live prices to everyone, so all players
@@ -118,47 +121,44 @@ These rules aren't decided yet. Each comes with a suggested default.
 
 ### Trading mechanics
 
-1. **Orders per player.** Can a player have several bids or asks in the book
-   at once, or only one of each? *Suggestion: at most one bid and one ask per
-   player. Submitting a new bid replaces their old one.*
-2. **Matching rules.** *Suggestion: standard price-time priority (better
+1. **Matching rules.** *Suggestion: standard price-time priority (better
    price fills first, then earlier orders), and a player's own bid and ask
    can never trade against each other.*
-3. **Cancel and amend.** *Suggestion: players can cancel or replace their
+2. **Cancel and amend.** *Suggestion: players can cancel or replace their
    own resting orders at any time. All open orders are cancelled when the
    market closes.*
 
 ### The 1-minute hint
 
-4. **Empty or one-sided book.** What does the hint say if there are no bids,
+3. **Empty or one-sided book.** What does the hint say if there are no bids,
    no asks, or neither at 1:00? *Suggestion: a missing side counts as
    unbounded. For example, with no asks, "inside" means above the best bid.*
 
 ### Scoring
 
-5. **Ties.** *Suggestion: tied P&L shares the better rank (1, 2, 2, 4).*
-6. **Leaderboard lifetime.** Does it reset when the lobby closes, or carry
+4. **Ties.** *Suggestion: tied P&L shares the better rank (1, 2, 2, 4).*
+5. **Leaderboard lifetime.** Does it reset when the lobby closes, or carry
    across sessions?
 
 ### Lobby and players
 
-7. **Joining mid-round.** *Suggestion: late joiners watch the current round
+6. **Joining mid-round.** *Suggestion: late joiners watch the current round
    and start playing from the next one.*
-8. **Disconnects.** *Suggestion: a player who disconnects keeps their
+7. **Disconnects.** *Suggestion: a player who disconnects keeps their
    position and P&L and can rejoin with the same username.*
-9. **Duplicate usernames.** *Suggestion: usernames must be unique within a
+8. **Duplicate usernames.** *Suggestion: usernames must be unique within a
    lobby.*
 
 ### Questions
 
-10. **Answer quality.** Every built-in question needs a reliable answer with
+9. **Answer quality.** Every built-in question needs a reliable answer with
     a source and a reference date (for example "as of 2024"), plus clear
     units in the question text.
-11. **No repeats.** *Suggestion: a question isn't repeated within the same
+10. **No repeats.** *Suggestion: a question isn't repeated within the same
     session.*
 
 ### Hosting
 
-12. **Where does it run?** Phones joining by QR code need to reach the
+11. **Where does it run?** Phones joining by QR code need to reach the
     server. One option is running it on a laptop, with everyone on the same
     Wi-Fi. The other is hosting it online so people can join from anywhere.
