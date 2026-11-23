@@ -1,20 +1,52 @@
 # Beta Sigma MM Game
 
-A live, multiplayer **market making game** to play with friends.
+A live, multiplayer **market making game** built around Fermi estimates, played
+in the browser on a computer or a phone.
 
-Players join a shared game session, quote bid/ask prices on one or more
-instruments, trade against each other in real time, and are scored on their
-P&L when the round settles.
+> **Status:** setup. The game rules are written down. Building the game hasn't
+> started yet.
 
-The game is played in the browser, on a computer or a phone.
+## How it works
 
-> **Status:** early setup. Game rules are still being written.
+1. **Join:** the host opens a lobby and shows a QR code. Players scan it, pick
+   a username and join the lobby. The host is either a **passive host**, who
+   writes custom questions but doesn't play, or a **playing host**, who plays
+   but can't write questions.
+2. **Question:** when the host starts the game, every player sees the same
+   estimation question, such as *"How many skyscrapers does Hong Kong
+   have?"* Questions come from a large built-in bank, or from a queue of
+   custom questions written in advance by a passive host. Very large answers
+   are traded in a stated unit, for example "in millions".
+3. **Trade:** for **3 minutes**, players trade a contract that settles at the
+   true answer, through a shared live order book. They post bids and asks
+   around their estimate, and sell into other players' bids or buy from
+   their asks. **Every order is for exactly 1 unit**, and prices have at
+   most 2 decimal places.
+4. **Hint:** at **1:00**, everyone learns whether the true value is **inside
+   or outside the market** (between the best bid and the best ask).
+5. **Settle:** at **3:00**, the true value is revealed and every player's P&L
+   is calculated from their trades.
+6. **Score:** players are ranked by P&L. **1st gets 1 point, 2nd gets 2
+   points**, and so on. Points add up on a leaderboard shown after every
+   game, and **the fewest points wins**.
+
+The full rules, including the open questions that still need deciding, are in
+[docs/RULES.md](docs/RULES.md).
+
+## Later plans
+
+Ideas for after the core game works:
+
+- **Inactivity penalty:** right now a player who never trades scores a P&L of
+  0. A penalty, or a requirement to keep a quote in the market, would push
+  everyone to actually make markets.
 
 ## Tech stack
 
-- **Backend:** Python, which runs the game logic, order matching and scoring.
-- **Frontend:** a mobile-friendly web page that talks to the backend over
-  WebSockets for live updates.
+- **Backend:** Python, which runs the lobby, the order book, the game clock
+  and scoring.
+- **Frontend:** a mobile-friendly web page that gets live updates from the
+  backend over WebSockets.
 - **Language:** English.
 
 ## Repository layout
@@ -22,18 +54,18 @@ The game is played in the browser, on a computer or a phone.
 ```
 .
 ├── docs/
-│   └── RULES.md      # The game rules (source of truth for how the game works)
+│   └── RULES.md      # Game rules, the source of truth for game mechanics
 ├── README.md
-└── ...               # Code to be added once the stack is chosen
+└── ...               # Code will be added when building starts
 ```
 
 ## Getting started
 
-_Setup instructions will be added once the tech stack is chosen._
+_Setup instructions will be added when building starts._
 
 ## Working together
 
-- `main` should always be in a playable state.
+- `main` should always be in a working state.
 - Make changes on a feature branch (`git checkout -b feature/order-book`) and
   merge through a pull request so the other person can review.
-- Keep `docs/RULES.md` up to date whenever game mechanics change.
+- Update `docs/RULES.md` whenever game mechanics change.
