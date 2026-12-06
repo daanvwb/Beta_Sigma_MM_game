@@ -3,6 +3,7 @@
 // custom question queue. Answers stay hidden unless the host reveals them.
 
 import { renderBook, renderTape } from "./book.js";
+import { MarketChart } from "./chart.js";
 import { answerText, hintText, renderLeaderboard, sourceText } from "./results.js";
 import { $, GameSocket, el, formatClock, questionText, storage, toast } from "./ws.js";
 
@@ -13,6 +14,7 @@ let pendingQuestion = false;
 const state = { me: null, lobby: null, round: null, book: null, hint: null, results: null, queue: null };
 
 const socket = new GameSocket(code, { onMessage: handle, onStatus: showStatus });
+const chart = new MarketChart($("#market-chart"), { height: 320 });
 
 $("#lobby-code").textContent = code;
 document.title = `Host ${code} · Beta Sigma MM`;
@@ -65,15 +67,23 @@ function handle(msg) {
       }
       state.round = msg;
       state.results = null;
+      chart.setRound(msg);
+      chart.setAnswer(null);
+      break;
+    case "history":
+      chart.setHistory(msg);
       break;
     case "book":
       state.book = msg;
+      chart.addBook(msg);
       break;
     case "hint":
       state.hint = msg;
+      chart.setHint(msg);
       break;
     case "results":
       state.results = msg;
+      if (msg.round_no === chart.roundNo) chart.setAnswer(msg.answer);
       break;
     case "queue":
       // Clear the form only once the server has accepted the new question.
@@ -140,6 +150,17 @@ function render() {
   if (inRound) renderRound();
   else if (showResults) renderResults();
   else renderLobby();
+
+  // One chart, shown under the live round or the results.
+  const chartBox = $("#market-chart");
+  const slot = inRound ? $("#round-chart-slot") : showResults ? $("#results-chart-slot") : null;
+  const hasChart = Boolean(slot) && chart.roundNo === (inRound ? state.round.round_no : state.results.round_no);
+  chartBox.hidden = !hasChart;
+  if (hasChart) {
+    if (chartBox.parentElement !== slot) slot.append(chartBox);
+    chart.setNow(inRound ? socket.serverNow() : chart.endsAt);
+    chart.render();
+  }
 
   $("#players-section").hidden = inRound;
   if (!inRound) renderPlayers();
@@ -260,6 +281,10 @@ function tick() {
   const now = socket.serverNow();
   const left = round.ends_at - now;
   $("#timer").textContent = formatClock(left);
+  if (!$("#market-chart").hidden) {
+    chart.setNow(now);
+    chart.render();
+  }
   $("#timer").classList.toggle("urgent", left <= 15);
   if (!state.hint || state.hint.round_no !== round.round_no) {
     const toHint = round.hint_at - now;

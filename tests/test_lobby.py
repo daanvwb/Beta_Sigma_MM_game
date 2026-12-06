@@ -374,3 +374,56 @@ def test_manager_playing_host_needs_name():
     manager = LobbyManager(Settings(), BANK)
     with pytest.raises(LobbyError):
         manager.create(HostType.PLAYING)
+
+
+def test_quote_history_for_market_chart():
+    async def scenario():
+        lobby = make_lobby(settings=Settings(round_seconds=5, hint_seconds=1, book_interval=0))
+        h = host(lobby)
+        alice, bob = join(lobby, "Alice"), join(lobby, "Bob")
+        h.do(lobby, type="start_round")
+        alice.do(lobby, type="order", side="bid", price=90)
+        alice.do(lobby, type="order", side="bid", price=95)
+        bob.do(lobby, type="order", side="bid", price=80)  # top of book unchanged: not recorded
+        bob.do(lobby, type="order", side="ask", price=110)
+        alice.do(lobby, type="order", side="bid", price=110)  # lifts Bob's ask
+        rnd = lobby.round
+        assert [(b, a) for _, b, a in rnd.quotes] == [
+            (9000, None),
+            (9500, None),
+            (9500, 11000),
+            (8000, None),  # Alice's 95 bid replaced by a filled order; Bob's 80 is best
+        ]
+        assert [p for _, p in rnd.trade_log] == [11000]
+        assert h.last("book")["t"] >= rnd.started_at
+
+        # A host reconnecting mid-round gets the whole history.
+        again = host(lobby)
+        hist = again.last("history")
+        assert hist["round_no"] == 1 and hist["ends_at"] == rnd.ends_at and hist["hint"] is None
+        assert hist["quotes"][2][1:] == ["95", "110"]
+        assert hist["quotes"][0][2] is None
+        assert [p for _, p in hist["trades"]] == ["110"]
+        # Players don't get it.
+        late_player = FakeConn()
+        late_player.do(lobby, type="hello", token=alice.last("welcome")["token"])
+        assert not late_player.all("history")
+        lobby.close()
+
+    run(scenario())
+
+
+def test_history_survives_into_results_but_not_closing_cancels():
+    async def scenario():
+        lobby = make_lobby()
+        h = host(lobby)
+        alice = join(lobby, "Alice")
+        h.do(lobby, type="start_round")
+        alice.do(lobby, type="order", side="ask", price=120)
+        await asyncio.sleep(0.4)  # round closes, which cancels every order
+        assert lobby.state is LobbyState.RESULTS
+        assert [(b, a) for _, b, a in lobby.round.quotes] == [(None, 12000)]
+        again = host(lobby)
+        assert again.last("history")["quotes"][0][2] == "120"
+
+    run(scenario())

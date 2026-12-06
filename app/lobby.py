@@ -40,6 +40,7 @@ CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"  # no 0/O, 1/I/L
 CODE_LENGTH = 5
 MAX_NAME = 20
 TAPE_LENGTH = 20
+MAX_QUOTE_POINTS = 5000  # per round; beyond this the last point is overwritten
 
 
 class LobbyError(Exception):
@@ -132,7 +133,9 @@ class Round:
     hint_at: float
     ends_at: float
     book: OrderBook = field(default_factory=OrderBook)
-    tape: list[tuple[int, float]] = field(default_factory=list)  # (price, time)
+    trade_log: list[tuple[float, int]] = field(default_factory=list)  # (time, price)
+    # Best bid/ask after every change, for the market chart: (time, bid, ask).
+    quotes: list[tuple[float, int | None, int | None]] = field(default_factory=list)
     hint: Hint | None = None
     hint_bid: int | None = None
     hint_ask: int | None = None
@@ -319,8 +322,7 @@ class Lobby:
         price = parse_price(msg.price)
         result = rnd.book.submit(player.id, Side(msg.side), price)
         if result.trade:
-            rnd.tape.append((result.trade.price, self.clock()))
-            del rnd.tape[:-TAPE_LENGTH]
+            rnd.trade_log.append((self.clock(), result.trade.price))
             for pid in {result.trade.buyer_id, result.trade.seller_id}:
                 self._send_you(pid)
         else:
@@ -441,6 +443,8 @@ class Lobby:
             conn.send(self._book_msg())
             if rnd.hint is not None:
                 conn.send(self._hint_msg(rnd))
+        if rnd is not None and conn.is_host and self.state is not LobbyState.WAITING:
+            conn.send(self._history_msg(rnd))
         if self.state is LobbyState.RESULTS and self.last_results:
             conn.send(self.last_results)
         if conn.player_id:
@@ -463,7 +467,9 @@ class Lobby:
                 conn.send(msg)
 
     def _book_changed(self) -> None:
-        """Broadcast the book, at most once per `book_interval` seconds."""
+        """Record the new best quotes and broadcast the book (rate-limited)."""
+        if self.round is not None and not self.round.closed:
+            self._record_quotes(self.round)
         if self._book_flush is not None:
             return
         loop = asyncio.get_running_loop()
@@ -472,6 +478,16 @@ class Lobby:
             self._flush_book()
         else:
             self._book_flush = loop.call_later(wait, self._flush_book)
+
+    def _record_quotes(self, rnd: Round) -> None:
+        bid, ask = rnd.book.best_bid(), rnd.book.best_ask()
+        point = (self.clock(), bid.price if bid else None, ask.price if ask else None)
+        if rnd.quotes and rnd.quotes[-1][1:] == point[1:]:
+            return  # top of book unchanged
+        if len(rnd.quotes) >= MAX_QUOTE_POINTS:
+            rnd.quotes[-1] = point
+        else:
+            rnd.quotes.append(point)
 
     def _flush_book(self) -> None:
         if self._book_flush is not None:
@@ -541,8 +557,29 @@ class Lobby:
             "asks": [[format_price(p), n] for p, n in depth["asks"]],
             "best_bid": format_price(bid.price) if bid else None,
             "best_ask": format_price(ask.price) if ask else None,
-            "tape": [{"price": format_price(p), "t": t} for p, t in reversed(rnd.tape)],
+            "tape": [
+                {"price": format_price(p), "t": t}
+                for t, p in reversed(rnd.trade_log[-TAPE_LENGTH:])
+            ],
+            "t": self.clock(),
             "trade_count": len(rnd.book.trades),
+        }
+
+    def _history_msg(self, rnd: Round) -> Message:
+        """Full quote and trade history of a round, for the host's market chart."""
+
+        def fmt(cents: int | None) -> str | None:
+            return format_price(cents) if cents is not None else None
+
+        return {
+            "type": "history",
+            "round_no": rnd.number,
+            "started_at": rnd.started_at,
+            "hint_at": rnd.hint_at,
+            "ends_at": rnd.ends_at,
+            "hint": rnd.hint.value if rnd.hint else None,
+            "quotes": [[t, fmt(b), fmt(a)] for t, b, a in rnd.quotes],
+            "trades": [[t, format_price(p)] for t, p in rnd.trade_log],
         }
 
     def _hint_msg(self, rnd: Round) -> Message:
