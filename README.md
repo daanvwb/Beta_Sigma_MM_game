@@ -64,6 +64,9 @@ Ideas for after the core game works:
 ├── data/
 │   └── questions.json  # Built-in question bank
 ├── static/           # Frontend: plain HTML, CSS and JS, no build step
+│   ├── index.html    # Start page: join with a code, or create a lobby
+│   ├── play.html     # Player screen (served at /j/<CODE>)
+│   └── js/           # ws.js (connection + clock sync), book.js (ladder), play.js
 ├── tests/            # pytest tests
 ├── docs/
 │   └── RULES.md      # Game rules, the source of truth for game mechanics
@@ -105,3 +108,14 @@ ROUND_SECONDS=30 HINT_SECONDS=10 uv run uvicorn app.main:app --reload
 - Make changes on a feature branch (`git checkout -b feature/order-book`) and
   merge through a pull request so the other person can review.
 - Update `docs/RULES.md` whenever game mechanics change.
+
+### **Milestones**: each one goes on its own branch with a pull request:
+
+1.Project setup.
+2.Order book and scoring, with tests.
+3.The real-time lobby and game clock.
+4. The player screen.
+5. The host screen with the QR code.
+6. The question bank.
+7. Deploying online.
+8. Load testing with 30 simulated players, then a real playtest on phones.

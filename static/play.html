@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
+  <title>Play · Beta Sigma MM Game</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script type="module" src="/static/js/play.js"></script>
+</head>
+<body class="play">
+  <header class="topbar">
+    <span class="brand">Beta Sigma MM</span>
+    <span class="lobby-code" id="lobby-code"></span>
+    <span class="status" id="status" title="Connection"></span>
+  </header>
+
+  <!-- Join -->
+  <main class="screen" id="screen-join" hidden>
+    <h1>Join the game</h1>
+    <form id="join-form" class="stack" autocomplete="off">
+      <label for="name">Username</label>
+      <input id="name" name="name" maxlength="20" required autocapitalize="off" spellcheck="false" placeholder="e.g. Alice">
+      <button type="submit" class="primary">Join</button>
+      <p class="error" id="join-error" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- Waiting in the lobby -->
+  <main class="screen" id="screen-wait" hidden>
+    <h1>You're in</h1>
+    <p class="muted" id="wait-text">Waiting for the host to start the game…</p>
+    <div class="host-controls" hidden>
+      <button type="button" class="primary start-round">Start round</button>
+    </div>
+    <h2>Players <span class="count" id="player-count"></span></h2>
+    <ul class="players" id="players"></ul>
+  </main>
+
+  <!-- Trading -->
+  <main class="screen" id="screen-game" hidden>
+    <section class="question-card">
+      <div class="round-meta">
+        <span id="round-no"></span>
+        <span class="timer" id="timer" aria-live="off">3:00</span>
+      </div>
+      <p class="question" id="question"></p>
+      <p class="hint pending" id="hint">Hint at 1:00</p>
+      <p class="spectating" id="spectating" hidden>You joined during this round, so you're watching. You'll play from the next round.</p>
+    </section>
+
+    <section class="trade-grid">
+      <div class="book-panel">
+        <div class="ladder" id="book"></div>
+      </div>
+
+      <div class="order-panel" id="order-panel">
+        <div class="quick">
+          <button type="button" class="sell" id="hit-bid" disabled>Sell<span id="hit-bid-price"></span></button>
+          <button type="button" class="buy" id="lift-ask" disabled>Buy<span id="lift-ask-price"></span></button>
+        </div>
+        <form class="order-row bid" id="bid-form" autocomplete="off">
+          <label for="bid-price">Bid</label>
+          <input id="bid-price" inputmode="decimal" placeholder="price">
+          <button type="submit">Bid</button>
+          <button type="button" class="cancel" data-side="bid" hidden>✕</button>
+        </form>
+        <form class="order-row ask" id="ask-form" autocomplete="off">
+          <label for="ask-price">Ask</label>
+          <input id="ask-price" inputmode="decimal" placeholder="price">
+          <button type="submit">Ask</button>
+          <button type="button" class="cancel" data-side="ask" hidden>✕</button>
+        </form>
+        <dl class="mine">
+          <div><dt>Position</dt><dd id="position">0</dd></div>
+          <div><dt>Your bid</dt><dd id="my-bid">–</dd></div>
+          <div><dt>Your ask</dt><dd id="my-ask">–</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="lists">
+      <div>
+        <h3>Your trades</h3>
+        <ul class="my-trades" id="my-trades"></ul>
+      </div>
+      <div>
+        <h3>Last trades</h3>
+        <ul class="tape" id="tape"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Results + leaderboard -->
+  <main class="screen" id="screen-results" hidden>
+    <section class="answer-card">
+      <p class="muted" id="results-round"></p>
+      <p class="question" id="results-question"></p>
+      <p class="answer">Answer: <strong id="results-answer"></strong></p>
+      <p class="muted small" id="results-source"></p>
+      <p class="you-result" id="you-result"></p>
+    </section>
+
+    <h2>Leaderboard</h2>
+    <p class="muted small">Ranked by total points, fewest first. Missed rounds count as last place.</p>
+    <div class="table-wrap">
+      <table class="leaderboard">
+        <thead>
+          <tr>
+            <th>#</th><th>Player</th><th class="num">Round P&amp;L</th><th class="num">Pts</th>
+            <th class="num">Total pts</th><th class="num">Total P&amp;L</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard"></tbody>
+      </table>
+    </div>
+
+    <div class="host-controls" hidden>
+      <button type="button" class="primary start-round">Next round</button>
+    </div>
+    <p class="muted" id="next-text">Waiting for the host to start the next round…</p>
+  </main>
+
+  <!-- Messages (kicked, lobby not found) -->
+  <main class="screen" id="screen-message" hidden>
+    <h1 id="message-title"></h1>
+    <p id="message-text"></p>
+    <a class="button" href="/">Back to start</a>
+  </main>
+</body>
+</html>

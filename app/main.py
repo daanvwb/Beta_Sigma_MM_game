@@ -50,6 +50,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def index() -> FileResponse:
         return FileResponse(STATIC_DIR / "index.html")
 
+    @app.get("/j/{code}", include_in_schema=False)
+    def play_page(code: str) -> FileResponse:
+        """Player page; the lobby code is read from the URL by the page itself."""
+        return FileResponse(STATIC_DIR / "play.html")
+
     @app.post("/api/lobbies")
     def create_lobby(body: CreateLobby) -> dict[str, str | None]:
         try:

@@ -200,7 +200,8 @@ class Lobby:
             player = self.players[self._by_token[hello.token]]
         elif is_host and self.host_player_id:
             player = self.players[self.host_player_id]
-        elif hello.name is not None:
+        elif hello.name is not None and not (is_host and self.host_type is HostType.PASSIVE):
+            # A passive host writes the questions, so they can never trade.
             player = self._add_player(clean_name(hello.name))
         elif not is_host:
             raise LobbyError("Pick a username.")

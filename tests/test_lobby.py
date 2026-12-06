@@ -130,6 +130,13 @@ def test_passive_host_needs_no_name_and_is_not_a_player():
     assert h.last("queue")["bank_remaining"] == 2
 
 
+def test_passive_host_cannot_join_as_player():
+    lobby = make_lobby()
+    conn = FakeConn()
+    conn.do(lobby, type="hello", host_token=lobby.host_token, name="Sneaky")
+    assert conn.is_host and conn.player_id is None and lobby.players == {}
+
+
 def test_playing_host_is_a_player():
     lobby = make_lobby(HostType.PLAYING, host_name="Hosty")
     h = host(lobby)

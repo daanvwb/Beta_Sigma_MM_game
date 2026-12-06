@@ -3,14 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1115">
   <title>Beta Sigma MM Game</title>
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
-<body>
+<body class="landing">
+  <header class="topbar"><span class="brand">Beta Sigma MM</span></header>
   <main>
-    <h1>Beta Sigma MM Game</h1>
-    <p>A live market making game built around Fermi estimates.</p>
-    <p class="muted">Lobbies are coming soon.</p>
+    <h1>Market making game</h1>
+    <p class="muted">Trade a Fermi estimate against your friends. Scan the host's QR code, or enter the lobby code.</p>
+    <form id="code-form" class="stack" autocomplete="off">
+      <label for="code">Lobby code</label>
+      <input id="code" class="code-input" maxlength="5" required autocapitalize="characters" spellcheck="false" placeholder="ABCDE">
+      <button type="submit" class="primary">Join</button>
+    </form>
+
+    <h2>Host a game</h2>
+    <form id="create-form" class="stack" autocomplete="off">
+      <label for="host-name">Your username (you'll play too)</label>
+      <input id="host-name" maxlength="20" required autocapitalize="off" spellcheck="false" placeholder="e.g. Alice">
+      <button type="submit">Create lobby</button>
+      <p class="error" id="create-error" role="alert"></p>
+    </form>
   </main>
+  <script>
+    document.getElementById("code-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const code = document.getElementById("code").value.trim().toUpperCase();
+      if (code) location.href = `/j/${encodeURIComponent(code)}`;
+    });
+
+    document.getElementById("create-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const name = document.getElementById("host-name").value.trim();
+      const error = document.getElementById("create-error");
+      error.textContent = "";
+      try {
+        const response = await fetch("/api/lobbies", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ host_type: "playing", host_name: name }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || "Could not create the lobby.");
+        localStorage.setItem(`mm:${data.code}:host`, data.host_token);
+        localStorage.setItem(`mm:${data.code}:token`, data.player_token);
+        localStorage.setItem("mm:name", name);
+        location.href = `/j/${data.code}`;
+      } catch (err) {
+        error.textContent = typeof err.message === "string" ? err.message : "Could not create the lobby.";
+      }
+    });
+  </script>
 </body>
 </html>
