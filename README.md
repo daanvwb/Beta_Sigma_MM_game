@@ -54,7 +54,15 @@ Ideas for after the core game works:
 ```
 .
 ├── app/
-│   └── main.py       # FastAPI app: HTTP routes and (soon) the WebSocket endpoint
+│   ├── main.py       # FastAPI app: HTTP API and the WebSocket endpoint
+│   ├── lobby.py      # Lobbies, players, rounds, the game clock and broadcasts
+│   ├── protocol.py   # WebSocket message formats
+│   ├── orderbook.py  # Order book and matching (pure logic)
+│   ├── scoring.py    # Hint, settlement, ranking and leaderboard (pure logic)
+│   ├── questions.py  # Question bank loading and the per-lobby queue
+│   └── config.py     # Settings from environment variables
+├── data/
+│   └── questions.json  # Built-in question bank
 ├── static/           # Frontend: plain HTML, CSS and JS, no build step
 ├── tests/            # pytest tests
 ├── docs/
@@ -76,6 +84,20 @@ uv run ruff check . && uv run ruff format .  # lint and format
 ```
 
 `GET /healthz` returns `{"status": "ok"}` when the server is up.
+
+For quick local testing, shorten the rounds with environment variables:
+
+```bash
+ROUND_SECONDS=30 HINT_SECONDS=10 uv run uvicorn app.main:app --reload
+```
+
+| Variable | Default | Meaning |
+|----------|---------|---------|
+| `ROUND_SECONDS` | 180 | Round length |
+| `HINT_SECONDS` | 60 | When the inside/outside hint is given |
+| `PUBLIC_URL` | (request URL) | Base URL used in join links and QR codes |
+| `MAX_PLAYERS` | 100 | Players per lobby |
+| `MAX_LOBBIES` | 50 | Lobbies per server |
 
 ## Working together
 

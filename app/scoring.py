@@ -88,10 +88,11 @@ def score_round(
 @dataclass(frozen=True, slots=True)
 class HistoryEntry:
     round_no: int
-    pnl: int
+    pnl: int  # cents; 0 for a missed round
     position: int
-    rank: int
+    rank: int | None  # None for a missed round
     points: int
+    missed: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -100,25 +101,62 @@ class LeaderboardRow:
     standing: int  # overall position on the leaderboard (fewest points first)
     total_points: int
     total_pnl: int  # cents, summed over all rounds
-    rounds_played: int
-    last_round: HistoryEntry | None  # this player's result in the latest round, if they played
+    rounds_played: int  # rounds actually played (missed rounds not counted)
+    last_round: HistoryEntry | None  # result in the latest round (may be a missed round)
+
+
+def missed_round_points(participants_in_round: int) -> int:
+    """A missed round counts as last place: one worse than everyone who played."""
+    return participants_in_round + 1
 
 
 @dataclass(slots=True)
 class Leaderboard:
-    """Running totals across every round played in a lobby."""
+    """Running totals across every round played in a lobby.
+
+    Every player on the lobby's roster has an entry for every round. Rounds a
+    player missed (joined late, or joined mid-round) score as last place, so
+    sitting out is never better than playing.
+    """
 
     history: dict[str, list[HistoryEntry]] = field(default_factory=dict)
-    rounds_played: int = 0
+    round_sizes: list[int] = field(default_factory=list)  # participants per round
 
-    def record(self, round_scores: Sequence[RoundScore]) -> int:
-        """Add one round's results. Returns the round number."""
-        self.rounds_played += 1
+    @property
+    def rounds_played(self) -> int:
+        return len(self.round_sizes)
+
+    def add_player(self, player_id: str) -> None:
+        """Register a player, back-filling every earlier round as missed."""
+        if player_id in self.history:
+            return
+        self.history[player_id] = [
+            HistoryEntry(i, 0, 0, None, missed_round_points(n), missed=True)
+            for i, n in enumerate(self.round_sizes, start=1)
+        ]
+
+    def remove_player(self, player_id: str) -> None:
+        self.history.pop(player_id, None)
+
+    def record(self, round_scores: Sequence[RoundScore], roster: Iterable[str] = ()) -> int:
+        """Add one round's results. Players on `roster` without a score missed it.
+
+        Returns the round number.
+        """
+        scored = {s.player_id for s in round_scores}
+        roster_ids = set(roster) | scored
+        for pid in roster_ids:
+            self.add_player(pid)
+        self.round_sizes.append(len(round_scores))
+        round_no = self.rounds_played
         for s in round_scores:
-            self.history.setdefault(s.player_id, []).append(
-                HistoryEntry(self.rounds_played, s.pnl, s.position, s.rank, s.points)
+            self.history[s.player_id].append(
+                HistoryEntry(round_no, s.pnl, s.position, s.rank, s.points)
             )
-        return self.rounds_played
+        penalty = missed_round_points(len(round_scores))
+        for pid in sorted(roster_ids - scored):
+            self.history[pid].append(HistoryEntry(round_no, 0, 0, None, penalty, missed=True))
+        return round_no
 
     def rows(self) -> list[LeaderboardRow]:
         """Leaderboard ordered by fewest total points; ties broken by higher total P&L."""
@@ -133,6 +171,7 @@ class Leaderboard:
             if totals[p] != prev_key:
                 standing, prev_key = i, totals[p]
             hist = self.history[p]
-            last = hist[-1] if hist[-1].round_no == self.rounds_played else None
-            rows.append(LeaderboardRow(p, standing, totals[p][0], totals[p][1], len(hist), last))
+            last = hist[-1] if hist else None
+            played = sum(1 for e in hist if not e.missed)
+            rows.append(LeaderboardRow(p, standing, totals[p][0], totals[p][1], played, last))
         return rows

@@ -1,0 +1,369 @@
+"""Lobby state machine tests, driven directly (no network)."""
+
+import asyncio
+import json
+import random
+
+import pytest
+
+from app.config import Settings
+from app.lobby import Connection, HostType, Lobby, LobbyError, LobbyManager, LobbyState
+from app.questions import Question, QuestionQueue
+
+BANK = [
+    Question("q1", "How many?", "", 10000),  # answer 100.00
+    Question("q2", "How tall?", "metres", 5000),
+]
+
+
+class FakeConn(Connection):
+    def __init__(self) -> None:
+        super().__init__()
+        self.sent: list[dict] = []
+        self.closed = False
+
+    def send(self, msg):
+        self.sent.append(msg)
+
+    def close(self):
+        self.closed = True
+
+    def last(self, type_: str) -> dict:
+        return next(m for m in reversed(self.sent) if m["type"] == type_)
+
+    def all(self, type_: str) -> list[dict]:
+        return [m for m in self.sent if m["type"] == type_]
+
+    def do(self, lobby: Lobby, **msg) -> None:
+        lobby.handle_raw(self, json.dumps(msg))
+
+
+FAST = Settings(round_seconds=0.3, hint_seconds=0.1, book_interval=0)
+
+
+def make_lobby(host_type=HostType.PASSIVE, settings=FAST, **kw) -> Lobby:
+    return Lobby("ABCDE", host_type, QuestionQueue(BANK, random.Random(0)), settings, **kw)
+
+
+def join(lobby: Lobby, name: str) -> FakeConn:
+    conn = FakeConn()
+    conn.do(lobby, type="hello", name=name)
+    return conn
+
+
+def host(lobby: Lobby) -> FakeConn:
+    conn = FakeConn()
+    conn.do(lobby, type="hello", host_token=lobby.host_token)
+    return conn
+
+
+def run(coro):
+    return asyncio.run(coro)
+
+
+# ---- joining --------------------------------------------------------------
+
+
+def test_join_gives_welcome_and_token():
+    lobby = make_lobby()
+    alice = join(lobby, "  Alice  ")
+    welcome = alice.last("welcome")
+    assert welcome["name"] == "Alice" and welcome["token"] and not welcome["is_host"]
+    assert [p["name"] for p in alice.last("lobby")["players"]] == ["Alice"]
+
+
+def test_must_hello_first():
+    lobby = make_lobby()
+    conn = FakeConn()
+    conn.do(lobby, type="ping")
+    assert conn.last("error")["message"] == "Say hello first."
+
+
+@pytest.mark.parametrize("name", ["", "   ", "x" * 21, "bad\x00name"])
+def test_invalid_names(name):
+    conn = FakeConn()
+    conn.do(make_lobby(), type="hello", name=name)
+    assert conn.all("error") and not conn.attached
+
+
+def test_duplicate_names_case_insensitive():
+    lobby = make_lobby()
+    join(lobby, "Alice")
+    conn = join(lobby, "alice")
+    assert "taken" in conn.last("error")["message"]
+
+
+def test_invalid_json_and_message():
+    lobby = make_lobby()
+    alice = join(lobby, "Alice")
+    lobby.handle_raw(alice, "{not json")
+    alice.do(lobby, type="order", side="up", price=1)
+    assert [m["message"] for m in alice.all("error")] == ["Invalid JSON.", "Invalid message."]
+
+
+def test_reconnect_with_token_restores_player():
+    lobby = make_lobby()
+    alice = join(lobby, "Alice")
+    token = alice.last("welcome")["token"]
+    lobby.detach(alice)
+    assert not lobby.players["p1"].connected
+    again = FakeConn()
+    again.do(lobby, type="hello", token=token)
+    assert again.last("welcome")["player_id"] == "p1"
+    assert len(lobby.players) == 1 and lobby.players["p1"].connected
+
+
+def test_bad_host_token_is_not_host():
+    lobby = make_lobby()
+    conn = FakeConn()
+    conn.do(lobby, type="hello", host_token="nope", name="Mallory")
+    assert not conn.is_host
+    conn.do(lobby, type="start_round")
+    assert conn.last("error")["message"] == "Only the host can do that."
+
+
+def test_passive_host_needs_no_name_and_is_not_a_player():
+    lobby = make_lobby()
+    h = host(lobby)
+    assert h.last("welcome")["is_host"] and h.player_id is None
+    assert lobby.players == {}
+    assert h.last("queue")["bank_remaining"] == 2
+
+
+def test_playing_host_is_a_player():
+    lobby = make_lobby(HostType.PLAYING, host_name="Hosty")
+    h = host(lobby)
+    assert h.player_id == lobby.host_player_id
+    assert h.last("welcome")["name"] == "Hosty"
+
+
+def test_start_needs_players():
+    lobby = make_lobby()
+    h = host(lobby)
+    h.do(lobby, type="start_round")
+    assert "at least one player" in h.last("error")["message"]
+
+
+# ---- questions ------------------------------------------------------------
+
+
+def test_only_passive_host_writes_questions():
+    lobby = make_lobby(HostType.PLAYING, host_name="Hosty")
+    h = host(lobby)
+    h.do(lobby, type="add_question", text="Q?", answer=5)
+    assert "passive host" in h.last("error")["message"]
+
+
+def test_custom_questions_go_first_and_answer_shown_to_passive_host():
+    async def scenario():
+        lobby = make_lobby()
+        h = host(lobby)
+        join(lobby, "Alice")
+        h.do(lobby, type="add_question", text="Custom?", unit="kg", answer="12.5")
+        assert h.last("queue")["questions"][0]["answer"] == "12.50"
+        h.do(lobby, type="add_question", text="Bad?", answer="1.234")
+        assert "2 decimal" in h.last("error")["message"]
+        h.do(lobby, type="start_round")
+        rnd = h.last("round")
+        assert rnd["question"] == {"text": "Custom?", "unit": "kg"}
+        assert rnd["answer"] == "12.50"
+        lobby.close()
+
+    run(scenario())
+
+
+# ---- trading --------------------------------------------------------------
+
+
+def test_full_round_flow():
+    async def scenario():
+        lobby = make_lobby()
+        h = host(lobby)
+        alice, bob, carol = join(lobby, "Alice"), join(lobby, "Bob"), join(lobby, "Carol")
+        h.do(lobby, type="add_question", text="How many?", answer=100)
+        h.do(lobby, type="start_round")
+        assert lobby.state is LobbyState.ROUND
+        assert "answer" not in alice.last("round")
+
+        alice.do(lobby, type="order", side="bid", price="90")
+        alice.do(lobby, type="order", side="ask", price=110)
+        assert alice.last("you")["bid"] == "90" and alice.last("you")["ask"] == "110"
+        assert bob.last("book")["best_bid"] == "90"
+
+        bob.do(lobby, type="order", side="bid", price="115.5")  # lifts Alice's ask at 110
+        assert bob.last("you")["position"] == 1
+        assert bob.last("you")["trades"] == [{"side": "buy", "price": "110"}]
+        assert alice.last("you")["position"] == -1 and alice.last("you")["ask"] is None
+        assert carol.last("book")["tape"][0]["price"] == "110"
+
+        await asyncio.sleep(0.15)  # past the hint
+        hint = carol.last("hint")
+        assert hint == {
+            "type": "hint",
+            "round_no": 1,
+            "hint": "inside",
+            "best_bid": "90",
+            "best_ask": None,
+        }
+
+        await asyncio.sleep(0.25)  # past the close
+        assert lobby.state is LobbyState.RESULTS
+        res = carol.last("results")
+        assert res["answer"] == "100"
+        pnl = {r["name"]: r["pnl"] for r in res["rows"]}
+        assert pnl == {"Alice": "10", "Bob": "-10", "Carol": "0"}
+        assert {r["name"]: r["rank"] for r in res["rows"]} == {"Alice": 1, "Carol": 2, "Bob": 3}
+        lb = {r["name"]: r for r in res["leaderboard"]}
+        assert lb["Alice"]["total_points"] == 1 and lb["Alice"]["round_pnl"] == "10"
+        assert lb["Bob"]["total_pnl"] == "-10"
+
+        alice.do(lobby, type="order", side="bid", price=1)
+        assert alice.last("error")["message"] == "The market is closed."
+
+        # Reconnecting in the results screen gets the results again.
+        late = FakeConn()
+        late.do(lobby, type="hello", token=alice.last("welcome")["token"])
+        assert late.last("results")["round_no"] == 1
+
+    run(scenario())
+
+
+def test_self_cross_error_reaches_player():
+    async def scenario():
+        lobby = make_lobby()
+        h = host(lobby)
+        alice = join(lobby, "Alice")
+        h.do(lobby, type="start_round")
+        alice.do(lobby, type="order", side="ask", price=100)
+        alice.do(lobby, type="order", side="bid", price=100)
+        assert "your own ask" in alice.last("error")["message"]
+        alice.do(lobby, type="cancel", side="both")
+        assert alice.last("you")["ask"] is None
+        lobby.close()
+
+    run(scenario())
+
+
+def test_late_joiner_watches_then_scores_missed_round():
+    async def scenario():
+        lobby = make_lobby()
+        h = host(lobby)
+        join(lobby, "Alice")
+        h.do(lobby, type="start_round")
+        late = join(lobby, "Late")
+        assert late.last("round")["participant"] is False
+        late.do(lobby, type="order", side="bid", price=1)
+        assert "watching" in late.last("error")["message"]
+        await asyncio.sleep(0.4)
+        lb = {r["name"]: r for r in late.last("results")["leaderboard"]}
+        assert lb["Late"]["missed"] and lb["Late"]["total_points"] == 2  # 1 played + 1
+        assert lb["Alice"]["total_points"] == 1
+
+    run(scenario())
+
+
+def test_disconnected_player_is_still_ranked_and_keeps_orders():
+    async def scenario():
+        lobby = make_lobby()
+        h = host(lobby)
+        alice, bob = join(lobby, "Alice"), join(lobby, "Bob")
+        h.do(lobby, type="add_question", text="How many?", answer=100)
+        h.do(lobby, type="start_round")
+        alice.do(lobby, type="order", side="ask", price=50)
+        lobby.detach(alice)
+        bob.do(lobby, type="order", side="bid", price=50)  # still trades with Alice
+        await asyncio.sleep(0.4)
+        pnl = {r["name"]: r["pnl"] for r in bob.last("results")["rows"]}
+        assert pnl == {"Bob": "50", "Alice": "-50"}
+
+    run(scenario())
+
+
+def test_rate_limit():
+    async def scenario():
+        settings = Settings(round_seconds=5, hint_seconds=1, book_interval=0, order_burst=3)
+        lobby = make_lobby(settings=settings, clock=lambda: 1000.0)
+        h = host(lobby)
+        alice = join(lobby, "Alice")
+        h.do(lobby, type="start_round")
+        for price in range(1, 6):
+            alice.do(lobby, type="order", side="bid", price=price)
+        assert [m["message"] for m in alice.all("error")] == ["Slow down: too many orders."] * 2
+        lobby.close()
+
+    run(scenario())
+
+
+def test_book_broadcasts_are_coalesced():
+    async def scenario():
+        lobby = make_lobby(settings=Settings(round_seconds=5, hint_seconds=1, book_interval=0.1))
+        h = host(lobby)
+        alice = join(lobby, "Alice")
+        h.do(lobby, type="start_round")
+        before = len(h.all("book"))
+        for price in range(1, 6):
+            alice.do(lobby, type="order", side="bid", price=price)
+        await asyncio.sleep(0.15)
+        books = h.all("book")[before:]
+        assert 1 <= len(books) <= 2
+        assert books[-1]["best_bid"] == "5"
+        lobby.close()
+
+    run(scenario())
+
+
+def test_kick():
+    async def scenario():
+        lobby = make_lobby()
+        h = host(lobby)
+        alice, bob = join(lobby, "Alice"), join(lobby, "Bob")
+        h.do(lobby, type="start_round")
+        alice.do(lobby, type="order", side="bid", price=5)
+        bob.do(lobby, type="kick", player_id="p1")
+        assert bob.last("error")["message"] == "Only the host can do that."
+        h.do(lobby, type="kick", player_id="p1")
+        assert alice.closed and alice.last("kicked")
+        assert h.last("book")["best_bid"] is None
+        assert [p["name"] for p in h.last("lobby")["players"]] == ["Bob"]
+        lobby.close()
+
+    run(scenario())
+
+
+def test_second_round_uses_new_question_and_accumulates():
+    async def scenario():
+        lobby = make_lobby()
+        h = host(lobby)
+        join(lobby, "Alice")
+        h.do(lobby, type="start_round")
+        q1 = h.last("round")["question"]
+        h.do(lobby, type="start_round")
+        assert "already running" in h.last("error")["message"]
+        await asyncio.sleep(0.4)
+        h.do(lobby, type="start_round")
+        assert h.last("round")["round_no"] == 2 and h.last("round")["question"] != q1
+        await asyncio.sleep(0.4)
+        assert h.last("results")["leaderboard"][0]["total_points"] == 2
+        h.do(lobby, type="start_round")
+        assert "No questions left" in h.last("error")["message"]
+
+    run(scenario())
+
+
+# ---- manager --------------------------------------------------------------
+
+
+def test_manager_create_get_and_cleanup():
+    t = [0.0]
+    manager = LobbyManager(Settings(lobby_idle_seconds=10), BANK, clock=lambda: t[0])
+    lobby = manager.create(HostType.PASSIVE)
+    assert len(lobby.code) == 5 and manager.get(lobby.code.lower()) is lobby
+    t[0] = 100.0
+    manager.cleanup()
+    assert manager.get(lobby.code) is None
+
+
+def test_manager_playing_host_needs_name():
+    manager = LobbyManager(Settings(), BANK)
+    with pytest.raises(LobbyError):
+        manager.create(HostType.PLAYING)

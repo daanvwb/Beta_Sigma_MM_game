@@ -101,8 +101,16 @@ A player's P&L for the round is the sum over all of their trades.
 - Nobody can skip a round to avoid points. A player who doesn't trade has a
   P&L of 0 and is ranked like everyone else, which usually puts them around
   the middle.
-- Points are added to a running **leaderboard**, shown after every game.
-- **The fewest total points wins.**
+- **Missed rounds count as last place.** A player who wasn't playing a round
+  (because they joined later, or joined while it was running) gets **one point
+  more than the number of players in that round**, so sitting out is never
+  better than playing. A player who joins after some rounds have been played
+  gets these points for every earlier round too.
+- Points are added to a running **leaderboard**, shown after every round. For
+  each player it shows their **profit in that round**, the points they earned,
+  their **total points** and their **total profit** across all rounds.
+- **The fewest total points wins.** Players with equal total points are
+  ordered by higher total profit; if that's equal too, they share the place.
 
 ## Screens
 
@@ -113,7 +121,8 @@ A player's P&L for the round is the sum over all of their trades.
   appears.
 - **Results:** the true value, every player's position and P&L, and the
   round ranking.
-- **Leaderboard:** the running point totals across all games played.
+- **Leaderboard:** shown after every round: each player's profit that round,
+  points that round, total points and total profit.
 
 ## Open questions
 

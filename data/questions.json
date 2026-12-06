@@ -1,0 +1,42 @@
+[
+  {
+    "id": "world-population",
+    "text": "What is the population of the world?",
+    "unit": "millions",
+    "answer": 8100,
+    "source": "UN World Population Prospects 2024 (placeholder, verify)",
+    "as_of": "2024"
+  },
+  {
+    "id": "cayman-population",
+    "text": "How many people live in the Cayman Islands?",
+    "unit": "",
+    "answer": 69000,
+    "source": "Placeholder, verify",
+    "as_of": "2023"
+  },
+  {
+    "id": "eiffel-height",
+    "text": "How tall is the Eiffel Tower, including antennas?",
+    "unit": "metres",
+    "answer": 330,
+    "source": "Placeholder, verify",
+    "as_of": "2022"
+  },
+  {
+    "id": "boeing-747-seats",
+    "text": "What is the maximum certified passenger capacity of a Boeing 747-8?",
+    "unit": "",
+    "answer": 605,
+    "source": "Placeholder, verify",
+    "as_of": "2024"
+  },
+  {
+    "id": "piano-keys",
+    "text": "How many keys does a standard modern piano have?",
+    "unit": "",
+    "answer": 88,
+    "source": "Standard 88-key piano",
+    "as_of": "2024"
+  }
+]

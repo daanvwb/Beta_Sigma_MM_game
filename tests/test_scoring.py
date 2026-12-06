@@ -116,10 +116,39 @@ def test_leaderboard_ties_broken_by_total_pnl_then_shared():
     assert [r.standing for r in lb2.rows()] == [1, 1]
 
 
-def test_leaderboard_late_joiner_has_no_last_round_when_absent():
+def test_missed_round_counts_as_last_place():
+    lb = Leaderboard()
+    lb.record(score_round(["a", "b"], [], 100), roster=["a", "b"])  # both rank 1
+    lb.record(score_round(["a"], [], 100), roster=["a", "b"])  # b missed: 1 player -> 2 points
+    rows = {r.player_id: r for r in lb.rows()}
+    assert rows["a"].total_points == 2 and rows["a"].rounds_played == 2
+    assert rows["b"].total_points == 3 and rows["b"].rounds_played == 1
+    assert rows["b"].last_round.missed and rows["b"].last_round.rank is None
+    assert rows["b"].last_round.points == 2
+
+
+def test_late_joiner_backfilled_with_missed_rounds():
+    lb = Leaderboard()
+    lb.record(score_round(["a", "b", "c"], [], 100))  # 3 players
+    lb.record(score_round(["a"], [], 100))  # 1 player
+    lb.add_player("late")
+    rows = {r.player_id: r for r in lb.rows()}
+    assert rows["late"].total_points == (3 + 1) + (1 + 1)
+    assert rows["late"].rounds_played == 0
+    lb.add_player("late")  # idempotent
+    assert len(lb.history["late"]) == 2
+
+
+def test_late_joiner_never_beats_someone_who_played():
+    lb = Leaderboard()
+    trades = [trade("a", "b", 100)]
+    lb.record(score_round(["a", "b"], trades, 50), roster=["a", "b", "late"])  # a loses
+    rows = {r.player_id: r for r in lb.rows()}
+    assert rows["late"].total_points > rows["a"].total_points
+
+
+def test_remove_player():
     lb = Leaderboard()
     lb.record(score_round(["a", "b"], [], 100))
-    lb.record(score_round(["a"], [], 100))
-    rows = {r.player_id: r for r in lb.rows()}
-    assert rows["a"].rounds_played == 2 and rows["a"].last_round is not None
-    assert rows["b"].rounds_played == 1 and rows["b"].last_round is None
+    lb.remove_player("b")
+    assert [r.player_id for r in lb.rows()] == ["a"]
