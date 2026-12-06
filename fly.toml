@@ -4,7 +4,7 @@
 # memory of ONE machine. Never scale past one machine, and never deploy while
 # a game is being played: a deploy or restart ends every lobby.
 
-app = "CHANGE-ME"            # your app name -> https://CHANGE-ME.fly.dev
+app = "beta-sigma-mm"        # your app name -> https://beta-sigma-mm.fly.dev
 primary_region = "ams"       # Amsterdam: closest to Belgium/NL
 
 [build]
@@ -12,7 +12,7 @@ primary_region = "ams"       # Amsterdam: closest to Belgium/NL
 
 [env]
   # Base URL used in join links and QR codes.
-  PUBLIC_URL = "https://CHANGE-ME.fly.dev"
+  PUBLIC_URL = "https://beta-sigma-mm.fly.dev"
 
 [http_service]
   internal_port = 8000
