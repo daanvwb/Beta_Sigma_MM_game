@@ -312,5 +312,3 @@ fieldset { border: 0; padding: 0; margin: 0; }
 
 /* ---- logo (white ΒΣ on transparent: only on dark surfaces) ------------- */
 .brand-logo { height: 1.75rem; width: auto; display: block; }
-.join-logo { display: block; height: 7.5rem; width: auto; max-width: 100%; margin: 0.2rem auto 1rem; }
-.join-panel.compact .join-logo { height: 3.5rem; margin-bottom: 0.6rem; }
