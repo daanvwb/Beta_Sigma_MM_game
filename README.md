@@ -3,8 +3,8 @@
 A live, multiplayer **market making game** built around Fermi estimates, played
 in the browser on a computer or a phone.
 
-> **Status:** setup. The game rules are written down. Building the game hasn't
-> started yet.
+> **Status:** early development. The project skeleton is in place; the game
+> itself is being built.
 
 ## How it works
 
@@ -53,15 +53,29 @@ Ideas for after the core game works:
 
 ```
 .
+├── app/
+│   └── main.py       # FastAPI app: HTTP routes and (soon) the WebSocket endpoint
+├── static/           # Frontend: plain HTML, CSS and JS, no build step
+├── tests/            # pytest tests
 ├── docs/
 │   └── RULES.md      # Game rules, the source of truth for game mechanics
-├── README.md
-└── ...               # Code will be added when building starts
+├── pyproject.toml    # Dependencies and tool settings (managed with uv)
+└── README.md
 ```
 
 ## Getting started
 
-_Setup instructions will be added when building starts._
+You need Python 3.12+ and [uv](https://docs.astral.sh/uv/)
+(`curl -LsSf https://astral.sh/uv/install.sh | sh`).
+
+```bash
+uv sync                                    # install dependencies into .venv
+uv run uvicorn app.main:app --reload       # start the server on http://localhost:8000
+uv run pytest                              # run the tests
+uv run ruff check . && uv run ruff format .  # lint and format
+```
+
+`GET /healthz` returns `{"status": "ok"}` when the server is up.
 
 ## Working together
 
