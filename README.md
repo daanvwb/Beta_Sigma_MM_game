@@ -74,6 +74,8 @@ Ideas for after the core game works:
 ├── docs/
 │   └── RULES.md      # Game rules, the source of truth for game mechanics
 ├── pyproject.toml    # Dependencies and tool settings (managed with uv)
+├── Dockerfile        # Production image
+├── fly.toml          # Fly.io deployment config
 └── README.md
 ```
 
@@ -104,6 +106,28 @@ ROUND_SECONDS=30 HINT_SECONDS=10 uv run uvicorn app.main:app --reload
 | `PUBLIC_URL` | (request URL) | Base URL used in join links and QR codes |
 | `MAX_PLAYERS` | 100 | Players per lobby |
 | `MAX_LOBBIES` | 50 | Lobbies per server |
+
+## Deploying (Fly.io)
+
+The game runs as a single machine on [Fly.io](https://fly.io), configured by
+[fly.toml](fly.toml) and built from the [Dockerfile](Dockerfile).
+
+> **All game state lives in memory on one machine.** Never scale past one
+> machine, and never deploy while people are playing: a deploy or restart
+> ends every lobby.
+
+First time:
+
+1. Install flyctl (`curl -L https://fly.io/install.sh | sh`) and run `fly auth login`.
+2. Pick an app name and put it in `fly.toml` (`app = ...` and `PUBLIC_URL`).
+3. Create the app without deploying: `fly launch --no-deploy --copy-config`
+   (or `fly apps create <name>`).
+4. Deploy: `fly deploy`, then check https://&lt;name&gt;.fly.dev/healthz.
+5. Make sure only one machine exists: `fly scale count 1`.
+
+After that, `fly deploy` ships the current code. Useful commands:
+`fly status`, `fly logs`, and `fly machine stop` / `fly machine start` to
+switch the server off and on between game nights.
 
 ## Question bank
 

@@ -1,0 +1,21 @@
+# Only app/, static/, data/ and the dependency files go into the image.
+.git
+.github
+.venv
+.vscode
+.idea
+.claude
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+tests/
+scripts/
+docs/
+*.md
+.env
+.env.*
+fly.toml
+Dockerfile
+.dockerignore
