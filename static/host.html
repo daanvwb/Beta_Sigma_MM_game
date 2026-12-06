@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1115">
+  <title>Host · Beta Sigma MM Game</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script type="module" src="/static/js/host.js"></script>
+</head>
+<body class="host">
+  <header class="topbar">
+    <span class="brand">Beta Sigma MM</span>
+    <span class="lobby-code" id="lobby-code"></span>
+    <span class="host-type badge" id="host-type"></span>
+    <a class="button small-button" id="play-link" target="_blank" rel="noopener" hidden>My trading screen ↗</a>
+    <span class="status" id="status" title="Connection"></span>
+  </header>
+
+  <main class="host-main" id="host-main" hidden>
+    <!-- Always visible: how to join -->
+    <aside class="join-panel" id="join-panel">
+      <img class="qr" id="qr" alt="QR code to join the lobby" width="320" height="320">
+      <p class="join-code">Code <strong id="join-code"></strong></p>
+      <p class="join-url" id="join-url"></p>
+    </aside>
+
+    <section class="stage">
+      <!-- Waiting / between rounds: players + controls -->
+      <div id="view-lobby" hidden>
+        <h1 id="lobby-title">Scan to join</h1>
+        <div class="controls">
+          <button type="button" class="primary start-round" id="start-round">Start round</button>
+          <span class="muted" id="start-hint"></span>
+        </div>
+      </div>
+
+      <!-- Live round: projector view -->
+      <div id="view-round" hidden>
+        <div class="round-meta big">
+          <span id="round-no"></span>
+          <span class="timer" id="timer">3:00</span>
+        </div>
+        <p class="question big" id="question"></p>
+        <p class="hint pending" id="hint">Hint at 1:00</p>
+        <div class="reveal" id="answer-box" hidden>
+          <button type="button" class="reveal-btn" id="reveal-answer">Show answer (host only)</button>
+          <span class="secret" id="round-answer" hidden></span>
+        </div>
+        <div class="projector-grid">
+          <div class="ladder big-ladder" id="book"></div>
+          <div>
+            <h3>Last trades <span class="count" id="trade-count"></span></h3>
+            <ul class="tape big-tape" id="tape"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div id="view-results" hidden>
+        <section class="answer-card">
+          <p class="muted" id="results-round"></p>
+          <p class="question" id="results-question"></p>
+          <p class="answer">Answer: <strong id="results-answer"></strong></p>
+          <p class="muted small" id="results-source"></p>
+        </section>
+        <div class="controls">
+          <button type="button" class="primary start-round">Next round</button>
+        </div>
+        <h2>Leaderboard</h2>
+        <div class="table-wrap">
+          <table class="leaderboard big-table">
+            <thead>
+              <tr>
+                <th>#</th><th>Player</th><th class="num">Round P&amp;L</th><th class="num">Pts</th>
+                <th class="num">Total pts</th><th class="num">Total P&amp;L</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Players (hidden during a round) -->
+      <div id="players-section" hidden>
+        <h2>Players <span class="count" id="player-count"></span></h2>
+        <ul class="players host-players" id="players"></ul>
+      </div>
+
+      <!-- Passive host: custom questions -->
+      <details class="queue-panel" id="queue-panel" hidden>
+        <summary>Custom questions <span class="count" id="queue-count"></span></summary>
+        <p class="muted small">Your questions are played first, in order, then random ones from the built-in bank
+          (<span id="bank-remaining"></span> left). Answers are hidden so you can keep this screen on a projector.</p>
+        <form class="queue-form" id="queue-form" autocomplete="off">
+          <input id="q-text" maxlength="300" required placeholder="Question, e.g. How many skyscrapers does Hong Kong have?">
+          <input id="q-unit" maxlength="40" placeholder="Unit (optional), e.g. millions">
+          <input id="q-answer" inputmode="decimal" required placeholder="Answer, e.g. 8100" type="password">
+          <button type="submit">Add question</button>
+        </form>
+        <label class="toggle"><input type="checkbox" id="show-answers"> Show answers</label>
+        <ol class="queue" id="queue"></ol>
+      </details>
+    </section>
+  </main>
+
+  <main class="screen" id="screen-message" hidden>
+    <h1 id="message-title"></h1>
+    <p id="message-text"></p>
+    <a class="button" href="/">Back to start</a>
+  </main>
+</body>
+</html>

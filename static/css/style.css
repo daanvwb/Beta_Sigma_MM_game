@@ -171,3 +171,70 @@ tr.me td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
 /* ---- landing --------------------------------------------------------- */
 
 .landing .code-input { font-family: ui-monospace, monospace; letter-spacing: 0.3em; text-transform: uppercase; font-size: 1.3rem; text-align: center; }
+
+/* ---- host screen ----------------------------------------------------- */
+
+.small-button { min-height: 2.2rem; padding: 0.3rem 0.7rem; font-size: 0.85rem; }
+.topbar .host-type { margin-left: 0; }
+
+.host-main { max-width: 90rem; display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+@media (min-width: 60rem) {
+  .host-main { grid-template-columns: minmax(16rem, 24rem) 1fr; align-items: start; }
+  .host-main .join-panel { position: sticky; top: 4.5rem; }
+}
+
+.join-panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; text-align: center; }
+.join-panel .qr { width: 100%; max-width: 22rem; height: auto; background: #fff; border-radius: 8px; padding: 0.4rem; display: block; margin: 0 auto; }
+.join-code { font-size: 1.3rem; margin: 0.8rem 0 0.2rem; }
+.join-code strong { font-family: ui-monospace, monospace; letter-spacing: 0.2em; font-size: 2rem; }
+.join-url { color: var(--muted); word-break: break-all; font-size: 0.95rem; }
+.join-panel.compact .qr { max-width: 11rem; }
+.join-panel.compact .join-code strong { font-size: 1.5rem; }
+
+.controls { display: flex; align-items: center; gap: 1rem; margin: 1rem 0; flex-wrap: wrap; }
+.controls button { min-width: 12rem; min-height: 3.2rem; font-size: 1.1rem; }
+
+.host-players .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.host-players li .badge { margin-left: auto; }
+.kick { margin-left: auto; min-height: 1.9rem; min-width: 1.9rem; padding: 0 0.4rem; border: 0; background: transparent; color: var(--muted); font-weight: 400; }
+.kick:hover { color: var(--ask); background: var(--ask-bg); }
+.badge + .kick { margin-left: 0.3rem; }
+
+.round-meta.big { font-size: 1.2rem; }
+.round-meta.big .timer { font-size: 3rem; }
+.question.big { font-size: clamp(1.4rem, 2.6vw, 2.3rem); line-height: 1.25; margin: 0.5rem 0 0.8rem; }
+.host .hint { font-size: 1.15rem; }
+
+.reveal { margin: 0.6rem 0; display: flex; align-items: center; gap: 0.8rem; }
+.reveal-btn { min-height: 2.2rem; padding: 0.3rem 0.8rem; font-size: 0.85rem; color: var(--muted); }
+.secret { color: var(--warn); font-weight: 700; }
+
+.projector-grid { display: grid; gap: 1rem; margin-top: 1rem; }
+@media (min-width: 60rem) { .projector-grid { grid-template-columns: 3fr 2fr; } }
+.big-ladder .level { min-height: 2.6rem; }
+.big-ladder .level .price { font-size: 1.35rem; }
+.big-ladder .level .size { font-size: 1.1rem; }
+.big-tape { list-style: none; margin: 0; padding: 0; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.big-tape li { padding: 0.3rem 0; border-bottom: 1px solid var(--line); }
+.big-table td, .big-table th { padding: 0.6rem 0.8rem; }
+.big-table td { font-size: 1.1rem; }
+
+.queue-panel { margin-top: 2rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem 1rem; }
+.queue-panel summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; }
+.queue-form { display: grid; gap: 0.5rem; grid-template-columns: 1fr; margin: 0.8rem 0; }
+@media (min-width: 46rem) { .queue-form { grid-template-columns: 3fr 1.2fr 1fr auto; } }
+.toggle { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--muted); font-size: 0.9rem; cursor: pointer; }
+.toggle input { width: auto; min-height: 0; }
+.queue { margin: 0.6rem 0 0; padding-left: 1.4rem; }
+.queue li { padding: 0.35rem 0; border-bottom: 1px solid var(--line); }
+.queue li:not(.muted) { display: flex; gap: 0.6rem; align-items: center; }
+.queue .q-text { flex: 1; }
+.queue .q-answer { font-family: ui-monospace, monospace; color: var(--muted); }
+
+.host-type-choice { display: grid; gap: 0.5rem; }
+.choice { display: flex; gap: 0.6rem; align-items: flex-start; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.7rem 0.8rem; cursor: pointer; }
+.choice input { width: auto; min-height: 0; margin-top: 0.25rem; }
+.choice:has(input:checked) { border-color: var(--accent); }
+.choice small { display: block; color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+fieldset { border: 0; padding: 0; margin: 0; }

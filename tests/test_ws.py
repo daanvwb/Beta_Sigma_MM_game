@@ -29,7 +29,13 @@ def test_create_and_lookup_lobby(client):
     assert r.status_code == 200
     code = r.json()["code"]
     info = client.get(f"/api/lobbies/{code.lower()}").json()
-    assert info == {"code": code, "host_type": "passive", "state": "waiting", "players": 0}
+    assert info == {
+        "code": code,
+        "host_type": "passive",
+        "state": "waiting",
+        "players": 0,
+        "join_url": f"http://testserver/j/{code}",
+    }
     assert client.get("/api/lobbies/ZZZZZ").status_code == 404
     assert client.post("/api/lobbies", json={"host_type": "playing"}).status_code == 400
 
@@ -74,3 +80,22 @@ def test_round_over_websockets(client):
         res = recv_until(bob, "results")
         assert res["round_no"] == 1
         assert {r["name"] for r in res["leaderboard"]} == {"Hosty", "Bob"}
+
+
+def test_qr_code_and_host_page(client):
+    code = client.post("/api/lobbies", json={"host_type": "passive"}).json()["code"]
+    qr = client.get(f"/qr/{code}.svg")
+    assert qr.status_code == 200
+    assert qr.headers["content-type"] == "image/svg+xml"
+    assert qr.text.lstrip().startswith("<svg")
+    assert client.get("/qr/ZZZZZ.svg").status_code == 404
+    assert 'src="/static/js/host.js"' in client.get(f"/host/{code}").text
+
+
+def test_public_url_used_for_join_link():
+    app = create_app(Settings(public_url="https://mm.example.test"))
+    with TestClient(app) as c:
+        code = c.post("/api/lobbies", json={"host_type": "passive"}).json()["code"]
+        assert c.get(f"/api/lobbies/{code}").json()["join_url"] == (
+            f"https://mm.example.test/j/{code}"
+        )

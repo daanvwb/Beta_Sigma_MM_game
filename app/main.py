@@ -3,13 +3,15 @@
 from __future__ import annotations
 
 import asyncio
+import io
 import json
 from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse
+import segno
+from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -55,6 +57,30 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         """Player page; the lobby code is read from the URL by the page itself."""
         return FileResponse(STATIC_DIR / "play.html")
 
+    @app.get("/host/{code}", include_in_schema=False)
+    def host_page(code: str) -> FileResponse:
+        """Host screen (QR code, controls, projector view). Needs the host token."""
+        return FileResponse(STATIC_DIR / "host.html")
+
+    def join_url(request: Request, code: str) -> str:
+        base = settings.public_url or str(request.base_url).rstrip("/")
+        return f"{base}/j/{code}"
+
+    @app.get("/qr/{code}.svg", include_in_schema=False)
+    def qr_code(code: str, request: Request) -> Response:
+        lobby = manager.get(code)
+        if lobby is None:
+            raise HTTPException(status_code=404, detail="Lobby not found.")
+        buffer = io.BytesIO()
+        segno.make(join_url(request, lobby.code), error="m").save(
+            buffer, kind="svg", scale=10, border=2, dark="#000", light="#fff", xmldecl=False
+        )
+        return Response(
+            buffer.getvalue(),
+            media_type="image/svg+xml",
+            headers={"Cache-Control": "private, max-age=3600"},
+        )
+
     @app.post("/api/lobbies")
     def create_lobby(body: CreateLobby) -> dict[str, str | None]:
         try:
@@ -69,7 +95,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         }
 
     @app.get("/api/lobbies/{code}")
-    def get_lobby(code: str) -> dict[str, str | int]:
+    def get_lobby(code: str, request: Request) -> dict[str, str | int]:
         lobby = manager.get(code)
         if lobby is None:
             raise HTTPException(status_code=404, detail="Lobby not found.")
@@ -78,6 +104,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "host_type": lobby.host_type.value,
             "state": lobby.state.value,
             "players": len(lobby.players),
+            "join_url": join_url(request, lobby.code),
         }
 
     @app.websocket("/ws/{code}")

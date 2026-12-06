@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 STATIC = Path(__file__).resolve().parent.parent / "static"
-PAGES = {"play.js": "play.html"}
+PAGES = {"play.js": "play.html", "host.js": "host.html"}
 
 
 def html_ids(page: str) -> set[str]:

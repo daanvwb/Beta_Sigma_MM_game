@@ -1,6 +1,7 @@
 // Player screen: join -> wait -> trade -> results, driven by server messages.
 
 import { renderBook, renderTape } from "./book.js";
+import { answerText, hintText, renderLeaderboard, sourceText } from "./results.js";
 import {
   $,
   GameSocket,
@@ -142,6 +143,7 @@ function render() {
   if (!state.me || !state.lobby) return;
   const isHost = state.me.is_host;
   for (const node of document.querySelectorAll(".host-controls")) node.hidden = !isHost;
+  for (const link of document.querySelectorAll(".host-link")) link.href = `/host/${encodeURIComponent(code)}`;
 
   if (state.results && state.lobby.state === "results") {
     renderResults();
@@ -190,11 +192,8 @@ function renderGame() {
 
   const hint = $("#hint");
   if (state.hint && state.hint.round_no === round.round_no) {
-    const h = state.hint;
-    const lo = h.best_bid ?? "no bids";
-    const hi = h.best_ask ?? "no asks";
-    hint.className = `hint ${h.hint}`;
-    hint.textContent = `Hint: the answer is ${h.hint.toUpperCase()} the market (${lo} – ${hi} at 1:00)`;
+    hint.className = `hint ${state.hint.hint}`;
+    hint.textContent = hintText(state.hint);
   } else {
     hint.className = "hint pending";
   }
@@ -239,8 +238,8 @@ function renderResults() {
   const r = state.results;
   $("#results-round").textContent = `Round ${r.round_no} results`;
   $("#results-question").textContent = questionText(r.question);
-  $("#results-answer").textContent = r.question.unit ? `${r.answer} ${r.question.unit}` : r.answer;
-  $("#results-source").textContent = [r.source, r.as_of && `as of ${r.as_of}`].filter(Boolean).join(", ");
+  $("#results-answer").textContent = answerText(r);
+  $("#results-source").textContent = sourceText(r);
 
   const myRow = r.rows.find((row) => row.player_id === state.me.player_id);
   const you = $("#you-result");
@@ -252,20 +251,7 @@ function renderResults() {
     you.className = "you-result";
   }
 
-  $("#leaderboard").replaceChildren(
-    ...r.leaderboard.map((row) =>
-      el(
-        "tr",
-        { class: row.player_id === state.me.player_id ? "me" : "" },
-        el("td", { text: String(row.standing) }),
-        el("td", { text: row.name }),
-        el("td", { class: `num ${pnlClass(row.round_pnl)}`, text: row.missed ? "missed" : signed(row.round_pnl ?? "0") }),
-        el("td", { class: "num", text: row.round_points ?? "" }),
-        el("td", { class: "num strong", text: String(row.total_points) }),
-        el("td", { class: `num ${pnlClass(row.total_pnl)}`, text: signed(row.total_pnl) }),
-      ),
-    ),
-  );
+  renderLeaderboard($("#leaderboard"), r, state.me.player_id);
   $("#next-text").hidden = state.me.is_host;
 }
 
