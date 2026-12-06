@@ -1,42 +1,974 @@
 [
   {
-    "id": "world-population",
-    "text": "What is the population of the world?",
-    "unit": "millions",
-    "answer": 8100,
-    "source": "UN World Population Prospects 2024 (placeholder, verify)",
-    "as_of": "2024"
-  },
-  {
-    "id": "cayman-population",
-    "text": "How many people live in the Cayman Islands?",
-    "unit": "",
-    "answer": 69000,
-    "source": "Placeholder, verify",
-    "as_of": "2023"
-  },
-  {
-    "id": "eiffel-height",
-    "text": "How tall is the Eiffel Tower, including antennas?",
+    "id": "tall-mount-everest",
+    "text": "How tall is Mount Everest?",
     "unit": "metres",
-    "answer": 330,
-    "source": "Placeholder, verify",
-    "as_of": "2022"
+    "answer": 8848.86,
+    "source": "China–Nepal joint survey announcement",
+    "as_of": "2020",
+    "verified": false
   },
   {
-    "id": "boeing-747-seats",
-    "text": "What is the maximum certified passenger capacity of a Boeing 747-8?",
+    "id": "long-nile",
+    "text": "How long is the Nile?",
+    "unit": "km",
+    "answer": 6650,
+    "source": "Encyclopaedia Britannica, 'Nile River'",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "area-australia",
+    "text": "What is the area of Australia?",
+    "unit": "thousand km²",
+    "answer": 7692.02,
+    "source": "Geoscience Australia, 'Area of Australia'",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "area-russia",
+    "text": "What is the area of Russia?",
+    "unit": "thousand km²",
+    "answer": 17098.25,
+    "source": "CIA World Factbook, 'Russia'",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "deep-lake-baikal-deepest-point",
+    "text": "How deep is Lake Baikal at its deepest point?",
+    "unit": "metres",
+    "answer": 1642,
+    "source": "Encyclopaedia Britannica, 'Lake Baikal'",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "member-states-united-nations",
+    "text": "How many member states does the United Nations have?",
     "unit": "",
-    "answer": 605,
-    "source": "Placeholder, verify",
-    "as_of": "2024"
+    "answer": 193,
+    "source": "United Nations, 'Member States'",
+    "as_of": "2024",
+    "verified": false
   },
   {
-    "id": "piano-keys",
+    "id": "average-distance-earth-moon",
+    "text": "What is the average distance from the Earth to the Moon?",
+    "unit": "thousand km",
+    "answer": 384.4,
+    "source": "NASA, Moon fact sheet",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "average-distance-earth-sun",
+    "text": "What is the average distance from the Earth to the Sun?",
+    "unit": "million km",
+    "answer": 149.6,
+    "source": "NASA, Earth fact sheet (1 AU)",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "speed-light-vacuum",
+    "text": "What is the speed of light in a vacuum?",
+    "unit": "km per second",
+    "answer": 299792.46,
+    "source": "SI definition (299,792,458 m/s)",
+    "as_of": "2019",
+    "verified": false
+  },
+  {
+    "id": "earth-s-circumference-equator",
+    "text": "What is the Earth's circumference at the equator?",
+    "unit": "km",
+    "answer": 40075,
+    "source": "NASA, Earth fact sheet",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "diameter-moon",
+    "text": "What is the diameter of the Moon?",
+    "unit": "km",
+    "answer": 3474.8,
+    "source": "NASA, Moon fact sheet",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "equatorial-diameter-jupiter",
+    "text": "What is the equatorial diameter of Jupiter?",
+    "unit": "km",
+    "answer": 142984,
+    "source": "NASA, Jupiter fact sheet",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "effective-surface-temperature-sun",
+    "text": "What is the effective surface temperature of the Sun?",
+    "unit": "kelvin",
+    "answer": 5772,
+    "source": "IAU 2015 Resolution B3 (nominal value)",
+    "as_of": "2015",
+    "verified": false
+  },
+  {
+    "id": "old-universe",
+    "text": "How old is the universe?",
+    "unit": "billion years",
+    "answer": 13.79,
+    "source": "Planck Collaboration 2018 results",
+    "as_of": "2018",
+    "verified": false
+  },
+  {
+    "id": "old-earth",
+    "text": "How old is the Earth?",
+    "unit": "billion years",
+    "answer": 4.54,
+    "source": "US Geological Survey",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "bones-an-adult-human-body",
+    "text": "How many bones are there in an adult human body?",
+    "unit": "",
+    "answer": 206,
+    "source": "Encyclopaedia Britannica, 'human skeleton'",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "chemical-elements-periodic-table",
+    "text": "How many chemical elements are on the periodic table?",
+    "unit": "",
+    "answer": 118,
+    "source": "IUPAC",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "keys-standard-modern-piano",
     "text": "How many keys does a standard modern piano have?",
     "unit": "",
     "answer": 88,
     "source": "Standard 88-key piano",
-    "as_of": "2024"
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "squares-any-size-chessboard",
+    "text": "How many squares of any size are there on a chessboard?",
+    "unit": "",
+    "answer": 204,
+    "source": "Arithmetic: 1² + 2² + … + 8²",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "different-first-moves-can-white-make-chess",
+    "text": "How many different first moves can White make in chess?",
+    "unit": "",
+    "answer": 20,
+    "source": "Rules of chess (16 pawn + 4 knight moves)",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "cards-tarot-deck",
+    "text": "How many cards are in a tarot deck?",
+    "unit": "",
+    "answer": 78,
+    "source": "Standard tarot deck (22 major + 56 minor arcana)",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "seconds-week",
+    "text": "How many seconds are there in a week?",
+    "unit": "thousands",
+    "answer": 604.8,
+    "source": "Arithmetic: 7 × 24 × 3600",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "minutes-365-day-year",
+    "text": "How many minutes are there in a 365-day year?",
+    "unit": "",
+    "answer": 525600,
+    "source": "Arithmetic: 365 × 24 × 60",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "population-world-mid-2024",
+    "text": "What was the population of the world in mid-2024?",
+    "unit": "millions",
+    "answer": 8161.97,
+    "source": "UN World Population Prospects 2024",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "population-india-mid-2024",
+    "text": "What was the population of India in mid-2024?",
+    "unit": "millions",
+    "answer": 1450.94,
+    "source": "UN World Population Prospects 2024",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "population-mainland-china-end-2024",
+    "text": "What was the population of mainland China at the end of 2024?",
+    "unit": "millions",
+    "answer": 1408.28,
+    "source": "National Bureau of Statistics of China",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "population-united-states-2020-census",
+    "text": "What was the population of the United States in the 2020 census?",
+    "unit": "millions",
+    "answer": 331.45,
+    "source": "US Census Bureau, 2020 Census",
+    "as_of": "2020",
+    "verified": false
+  },
+  {
+    "id": "people-lived-cayman-islands-2021-census",
+    "text": "How many people lived in the Cayman Islands at the 2021 census?",
+    "unit": "",
+    "answer": 71105,
+    "source": "Cayman Islands Economics and Statistics Office, 2021 Census",
+    "as_of": "2021",
+    "verified": false
+  },
+  {
+    "id": "population-iceland-1-january-2024",
+    "text": "What was the population of Iceland on 1 January 2024?",
+    "unit": "thousands",
+    "answer": 383.73,
+    "source": "Statistics Iceland",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "population-tokyo-metropolis-2020-census",
+    "text": "What was the population of the Tokyo Metropolis at the 2020 census?",
+    "unit": "millions",
+    "answer": 14.05,
+    "source": "Statistics Bureau of Japan, 2020 Census",
+    "as_of": "2020",
+    "verified": false
+  },
+  {
+    "id": "population-new-zealand-2023-census",
+    "text": "What was the population of New Zealand at the 2023 census?",
+    "unit": "millions",
+    "answer": 4.99,
+    "source": "Stats NZ, 2023 Census",
+    "as_of": "2023",
+    "verified": false
+  },
+  {
+    "id": "population-netherlands-1-january-2024",
+    "text": "What was the population of the Netherlands on 1 January 2024?",
+    "unit": "millions",
+    "answer": 17.94,
+    "source": "CBS (Statistics Netherlands)",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "population-belgium-1-january-2024",
+    "text": "What was the population of Belgium on 1 January 2024?",
+    "unit": "millions",
+    "answer": 11.76,
+    "source": "Statbel",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "population-romania-2021-census",
+    "text": "What was the population of Romania at the 2021 census?",
+    "unit": "millions",
+    "answer": 19.05,
+    "source": "INS Romania, 2021 Census",
+    "as_of": "2021",
+    "verified": false
+  },
+  {
+    "id": "population-luxembourg-1-january-2024",
+    "text": "What was the population of Luxembourg on 1 January 2024?",
+    "unit": "thousands",
+    "answer": 672.05,
+    "source": "STATEC Luxembourg",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "tall-burj-khalifa",
+    "text": "How tall is the Burj Khalifa?",
+    "unit": "metres",
+    "answer": 828,
+    "source": "CTBUH Skyscraper Center",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "tall-eiffel-tower-including-antennas",
+    "text": "How tall is the Eiffel Tower, including antennas?",
+    "unit": "metres",
+    "answer": 330,
+    "source": "Société d'Exploitation de la Tour Eiffel",
+    "as_of": "2022",
+    "verified": false
+  },
+  {
+    "id": "tall-statue-liberty-ground-tip-torch",
+    "text": "How tall is the Statue of Liberty from the ground to the tip of the torch?",
+    "unit": "metres",
+    "answer": 93,
+    "source": "US National Park Service",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "tall-empire-state-building-roof",
+    "text": "How tall is the Empire State Building to its roof?",
+    "unit": "metres",
+    "answer": 381,
+    "source": "Empire State Building official site",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "tall-great-pyramid-giza-when-it-built",
+    "text": "How tall was the Great Pyramid of Giza when it was built?",
+    "unit": "metres",
+    "answer": 146.6,
+    "source": "Encyclopaedia Britannica, 'Pyramids of Giza'",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "steps-ground-top-floor-eiffel-tower",
+    "text": "How many steps are there from the ground to the top floor of the Eiffel Tower?",
+    "unit": "",
+    "answer": 1665,
+    "source": "Société d'Exploitation de la Tour Eiffel",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "long-main-span-golden-gate-bridge",
+    "text": "How long is the main span of the Golden Gate Bridge?",
+    "unit": "metres",
+    "answer": 1280,
+    "source": "Golden Gate Bridge, Highway and Transportation District",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "long-great-wall-china-counting-all-sections",
+    "text": "How long is the Great Wall of China, counting all its sections?",
+    "unit": "km",
+    "answer": 21196,
+    "source": "China State Administration of Cultural Heritage survey",
+    "as_of": "2012",
+    "verified": false
+  },
+  {
+    "id": "long-channel-tunnel",
+    "text": "How long is the Channel Tunnel?",
+    "unit": "km",
+    "answer": 50.45,
+    "source": "Getlink (Eurotunnel)",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "long-panama-canal",
+    "text": "How long is the Panama Canal?",
+    "unit": "km",
+    "answer": 82,
+    "source": "Panama Canal Authority",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "stations-london-underground",
+    "text": "How many stations does the London Underground have?",
+    "unit": "",
+    "answer": 272,
+    "source": "Transport for London",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "stations-new-york-city-subway",
+    "text": "How many stations does the New York City Subway have?",
+    "unit": "",
+    "answer": 472,
+    "source": "MTA (counting transfer complexes as one per MTA)",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "long-marathon",
+    "text": "How long is a marathon?",
+    "unit": "metres",
+    "answer": 42195,
+    "source": "World Athletics",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "men-s-100-m-world-record",
+    "text": "What is the men's 100 m world record?",
+    "unit": "seconds",
+    "answer": 9.58,
+    "source": "World Athletics (Usain Bolt, 2009)",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "goals-were-scored-2022-fifa-world-cup",
+    "text": "How many goals were scored at the 2022 FIFA World Cup?",
+    "unit": "",
+    "answer": 172,
+    "source": "FIFA",
+    "as_of": "2022",
+    "verified": false
+  },
+  {
+    "id": "olympic-gold-medals-michael-phelps-won",
+    "text": "How many Olympic gold medals has Michael Phelps won?",
+    "unit": "",
+    "answer": 23,
+    "source": "International Olympic Committee",
+    "as_of": "2016",
+    "verified": false
+  },
+  {
+    "id": "wimbledon-men-s-singles-titles-roger-federer-win",
+    "text": "How many Wimbledon men's singles titles did Roger Federer win?",
+    "unit": "",
+    "answer": 8,
+    "source": "The All England Lawn Tennis Club",
+    "as_of": "2017",
+    "verified": false
+  },
+  {
+    "id": "long-tennis-court",
+    "text": "How long is a tennis court?",
+    "unit": "metres",
+    "answer": 23.77,
+    "source": "ITF Rules of Tennis",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "high-basketball-hoop-above-floor",
+    "text": "How high is a basketball hoop above the floor?",
+    "unit": "metres",
+    "answer": 3.05,
+    "source": "FIBA Official Basketball Rules",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "formula-1-world-drivers-championships-lewis-hamilton-won",
+    "text": "How many Formula 1 world drivers' championships has Lewis Hamilton won?",
+    "unit": "",
+    "answer": 7,
+    "source": "FIA",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "year-new-york-stock-exchange-founded-buttonwood-agreement",
+    "text": "In what year was the New York Stock Exchange founded (Buttonwood Agreement)?",
+    "unit": "",
+    "answer": 1792,
+    "source": "NYSE",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "people-amazon-employ-end-2023",
+    "text": "How many people did Amazon employ at the end of 2023?",
+    "unit": "thousands",
+    "answer": 1525,
+    "source": "Amazon 2023 Annual Report (Form 10-K)",
+    "as_of": "2023",
+    "verified": false
+  },
+  {
+    "id": "mcdonald-s-restaurants-were-worldwide-end-2023",
+    "text": "How many McDonald's restaurants were there worldwide at the end of 2023?",
+    "unit": "",
+    "answer": 41822,
+    "source": "McDonald's 2023 Annual Report (Form 10-K)",
+    "as_of": "2023",
+    "verified": false
+  },
+  {
+    "id": "starbucks-stores-were-worldwide-end-fiscal-2023",
+    "text": "How many Starbucks stores were there worldwide at the end of fiscal 2023?",
+    "unit": "",
+    "answer": 38038,
+    "source": "Starbucks fiscal 2023 Annual Report (Form 10-K)",
+    "as_of": "2023",
+    "verified": false
+  },
+  {
+    "id": "passengers-london-heathrow-handle-2023",
+    "text": "How many passengers did London Heathrow handle in 2023?",
+    "unit": "millions",
+    "answer": 79.2,
+    "source": "Heathrow Airport traffic statistics",
+    "as_of": "2023",
+    "verified": false
+  },
+  {
+    "id": "maximum-number-bitcoins-that-will-ever-exist",
+    "text": "What is the maximum number of bitcoins that will ever exist?",
+    "unit": "millions",
+    "answer": 21,
+    "source": "Bitcoin protocol",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "different-euro-banknote-denominations-been-issued",
+    "text": "How many different euro banknote denominations have been issued?",
+    "unit": "",
+    "answer": 7,
+    "source": "European Central Bank",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "us-dollars-big-mac-cost-united-states-january-2024",
+    "text": "How many US dollars did a Big Mac cost in the United States in January 2024?",
+    "unit": "dollars",
+    "answer": 5.69,
+    "source": "The Economist Big Mac Index",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "calories-mcdonald-s-big-mac-us",
+    "text": "How many calories are in a McDonald's Big Mac (US)?",
+    "unit": "kcal",
+    "answer": 590,
+    "source": "McDonald's USA nutrition information",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "year-eiffel-tower-completed",
+    "text": "In what year was the Eiffel Tower completed?",
+    "unit": "",
+    "answer": 1889,
+    "source": "Société d'Exploitation de la Tour Eiffel",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "year-ku-leuven-founded",
+    "text": "In what year was KU Leuven founded?",
+    "unit": "",
+    "answer": 1425,
+    "source": "KU Leuven",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "year-great-fire-london",
+    "text": "In what year was the Great Fire of London?",
+    "unit": "",
+    "answer": 1666,
+    "source": "Encyclopaedia Britannica",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "years-hundred-years-war-last",
+    "text": "How many years did the Hundred Years' War last?",
+    "unit": "years",
+    "answer": 116,
+    "source": "Encyclopaedia Britannica (1337–1453)",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "long-apollo-11-mission-last-launch-splashdown",
+    "text": "How long did the Apollo 11 mission last, from launch to splashdown?",
+    "unit": "hours",
+    "answer": 195.31,
+    "source": "NASA (195 h 18 min 35 s)",
+    "as_of": "1969",
+    "verified": false
+  },
+  {
+    "id": "year-first-iphone-released",
+    "text": "In what year was the first iPhone released?",
+    "unit": "",
+    "answer": 2007,
+    "source": "Apple",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "base-pairs-human-genome-t2t-chm13-assembly",
+    "text": "How many base pairs are in the human genome (T2T-CHM13 assembly)?",
+    "unit": "billions",
+    "answer": 3.06,
+    "source": "Telomere-to-Telomere Consortium, Science (2022)",
+    "as_of": "2022",
+    "verified": false
+  },
+  {
+    "id": "chromosomes-typical-human-cell",
+    "text": "How many chromosomes does a typical human cell have?",
+    "unit": "",
+    "answer": 46,
+    "source": "US National Human Genome Research Institute",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "hearts-an-octopus",
+    "text": "How many hearts does an octopus have?",
+    "unit": "",
+    "answer": 3,
+    "source": "Encyclopaedia Britannica, 'octopus'",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "mass-international-space-station",
+    "text": "What is the mass of the International Space Station?",
+    "unit": "tonnes",
+    "answer": 419.73,
+    "source": "NASA, ISS facts and figures",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "people-walked-moon",
+    "text": "How many people have walked on the Moon?",
+    "unit": "",
+    "answer": 12,
+    "source": "NASA",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "far-away-proxima-centauri",
+    "text": "How far away is Proxima Centauri?",
+    "unit": "light years",
+    "answer": 4.25,
+    "source": "NASA",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "long-venus-take-rotate-once-sidereal-day",
+    "text": "How long does Venus take to rotate once (sidereal day)?",
+    "unit": "Earth days",
+    "answer": 243.02,
+    "source": "NASA, Venus fact sheet",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "long-year-mars",
+    "text": "How long is a year on Mars?",
+    "unit": "Earth days",
+    "answer": 686.98,
+    "source": "NASA, Mars fact sheet",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "earth-s-escape-velocity",
+    "text": "What is the Earth's escape velocity?",
+    "unit": "km per second",
+    "answer": 11.19,
+    "source": "NASA, Earth fact sheet",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "letters-hawaiian-alphabet",
+    "text": "How many letters are in the Hawaiian alphabet?",
+    "unit": "",
+    "answer": 13,
+    "source": "Hawaiian language (ʻōlelo Hawaiʻi) orthography",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "letters-russian-alphabet",
+    "text": "How many letters are in the Russian alphabet?",
+    "unit": "",
+    "answer": 33,
+    "source": "Russian orthography",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "living-languages-world",
+    "text": "How many living languages are there in the world?",
+    "unit": "",
+    "answer": 7164,
+    "source": "Ethnologue, 27th edition",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "numbered-symphonies-joseph-haydn-write",
+    "text": "How many numbered symphonies did Joseph Haydn write?",
+    "unit": "",
+    "answer": 104,
+    "source": "Hoboken catalogue",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "long-film-titanic-1997",
+    "text": "How long is the film Titanic (1997)?",
+    "unit": "minutes",
+    "answer": 194,
+    "source": "Paramount / 20th Century Fox theatrical release",
+    "as_of": "1997",
+    "verified": false
+  },
+  {
+    "id": "oscars-film-titanic-1997-win",
+    "text": "How many Oscars did the film Titanic (1997) win?",
+    "unit": "",
+    "answer": 11,
+    "source": "Academy of Motion Picture Arts and Sciences",
+    "as_of": "1998",
+    "verified": false
+  },
+  {
+    "id": "official-james-bond-films-eon-productions-made",
+    "text": "How many official James Bond films has EON Productions made?",
+    "unit": "",
+    "answer": 25,
+    "source": "EON Productions (up to No Time to Die)",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "episodes-friends-were-made",
+    "text": "How many episodes of Friends were made?",
+    "unit": "",
+    "answer": 236,
+    "source": "Warner Bros. Television",
+    "as_of": "2004",
+    "verified": false
+  },
+  {
+    "id": "dots-total-standard-six-sided-die",
+    "text": "How many dots are there in total on a standard six-sided die?",
+    "unit": "",
+    "answer": 21,
+    "source": "Arithmetic: 1 + 2 + … + 6",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "tiles-an-english-language-scrabble-set",
+    "text": "How many tiles are in an English-language Scrabble set?",
+    "unit": "",
+    "answer": 100,
+    "source": "Hasbro / Mattel Scrabble rules",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "properties-can-be-bought-standard-monopoly-board",
+    "text": "How many properties can be bought on a standard Monopoly board?",
+    "unit": "",
+    "answer": 28,
+    "source": "Hasbro Monopoly rules (22 streets, 4 stations, 2 utilities)",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "transistors-apple-s-m1-chip",
+    "text": "How many transistors does Apple's M1 chip have?",
+    "unit": "billions",
+    "answer": 16,
+    "source": "Apple M1 announcement",
+    "as_of": "2020",
+    "verified": false
+  },
+  {
+    "id": "year-python-first-released",
+    "text": "In what year was Python first released?",
+    "unit": "",
+    "answer": 1991,
+    "source": "Python Software Foundation",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "possible-ipv4-addresses",
+    "text": "How many possible IPv4 addresses are there?",
+    "unit": "millions",
+    "answer": 4294.97,
+    "source": "Arithmetic: 2³²",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "much-data-could-first-commercial-hard-drive-ibm-350-1956-sto",
+    "text": "How much data could the first commercial hard drive (IBM 350, 1956) store?",
+    "unit": "MB",
+    "answer": 3.75,
+    "source": "IBM Archives",
+    "as_of": "1956",
+    "verified": false
+  },
+  {
+    "id": "unesco-world-heritage-sites-were-after-2024-committee-sessio",
+    "text": "How many UNESCO World Heritage Sites were there after the 2024 committee session?",
+    "unit": "",
+    "answer": 1223,
+    "source": "UNESCO World Heritage Centre",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "countries-africa-un-members",
+    "text": "How many countries are there in Africa (UN members)?",
+    "unit": "",
+    "answer": 54,
+    "source": "United Nations",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "time-zones-russia",
+    "text": "How many time zones does Russia have?",
+    "unit": "",
+    "answer": 11,
+    "source": "Russian Federal Law on the Calculation of Time",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "official-languages-south-africa",
+    "text": "How many official languages does South Africa have?",
+    "unit": "",
+    "answer": 12,
+    "source": "Constitution of South Africa (Sign Language added 2023)",
+    "as_of": "2023",
+    "verified": false
+  },
+  {
+    "id": "cantons-switzerland",
+    "text": "How many cantons does Switzerland have?",
+    "unit": "",
+    "answer": 26,
+    "source": "Swiss Federal Constitution",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "provinces-belgium",
+    "text": "How many provinces does Belgium have?",
+    "unit": "",
+    "answer": 10,
+    "source": "Belgian Constitution",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "counties-jude-e-romania-not-counting-bucharest",
+    "text": "How many counties (județe) does Romania have, not counting Bucharest?",
+    "unit": "",
+    "answer": 41,
+    "source": "Romanian Government",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "tall-hyperion-tallest-known-living-tree",
+    "text": "How tall is Hyperion, the tallest known living tree?",
+    "unit": "metres",
+    "answer": 116.07,
+    "source": "Measurement by Stephen Sillett (2019)",
+    "as_of": "2019",
+    "verified": false
+  },
+  {
+    "id": "tall-angel-falls-world-s-highest-uninterrupted-waterfall",
+    "text": "How tall is Angel Falls, the world's highest uninterrupted waterfall?",
+    "unit": "metres",
+    "answer": 979,
+    "source": "Encyclopaedia Britannica, 'Angel Falls'",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "area-belgium",
+    "text": "What is the area of Belgium?",
+    "unit": "thousand km²",
+    "answer": 30.69,
+    "source": "Statbel",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "area-romania",
+    "text": "What is the area of Romania?",
+    "unit": "thousand km²",
+    "answer": 238.4,
+    "source": "INS Romania",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "high-signal-de-botrange-highest-point-belgium",
+    "text": "How high is Signal de Botrange, the highest point in Belgium?",
+    "unit": "metres",
+    "answer": 694,
+    "source": "National Geographic Institute of Belgium",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "high-moldoveanu-highest-peak-romania",
+    "text": "How high is Moldoveanu, the highest peak in Romania?",
+    "unit": "metres",
+    "answer": 2544,
+    "source": "Encyclopaedia Britannica, 'Moldoveanu Peak'",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "countries-use-euro-as-their-official-currency",
+    "text": "How many countries use the euro as their official currency?",
+    "unit": "",
+    "answer": 21,
+    "source": "European Central Bank (Bulgaria joined 1 January 2026)",
+    "as_of": "2026",
+    "verified": false
   }
 ]

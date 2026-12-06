@@ -62,7 +62,9 @@ Ideas for after the core game works:
 │   ├── questions.py  # Question bank loading and the per-lobby queue
 │   └── config.py     # Settings from environment variables
 ├── data/
-│   └── questions.json  # Built-in question bank
+│   └── questions.json  # Built-in question bank (see "Question bank" below)
+├── scripts/
+│   └── review_questions.py  # List / mark-verified questions in the bank
 ├── static/           # Frontend: plain HTML, CSS and JS, no build step
 │   ├── index.html    # Start page: join with a code, or create a lobby
 │   ├── play.html     # Player screen (served at /j/<CODE>)
@@ -102,6 +104,29 @@ ROUND_SECONDS=30 HINT_SECONDS=10 uv run uvicorn app.main:app --reload
 | `PUBLIC_URL` | (request URL) | Base URL used in join links and QR codes |
 | `MAX_PLAYERS` | 100 | Players per lobby |
 | `MAX_LOBBIES` | 50 | Lobbies per server |
+
+## Question bank
+
+The built-in questions live in [data/questions.json](data/questions.json).
+Each one has:
+
+| Field | Meaning |
+|-------|---------|
+| `id` | Unique id, e.g. `tall-mount-everest` |
+| `text` | The question, without the unit |
+| `unit` | Unit the answer is traded in, e.g. `metres` or `millions` (`""` if none). Shown as "(in …)" |
+| `answer` | Positive number with at most 2 decimals, at most 10,000,000 (use a bigger unit otherwise) |
+| `source` | Where the answer comes from |
+| `as_of` | Year the answer refers to, or `-` for timeless facts |
+| `verified` | `true` once a person has checked the answer against the source |
+
+The server refuses to start if the file is invalid, and `uv run pytest` checks
+it too. To review answers:
+
+```bash
+uv run python scripts/review_questions.py                 # list unverified questions
+uv run python scripts/review_questions.py --verify ID ... # mark as checked
+```
 
 ## Working together
 
