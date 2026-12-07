@@ -1,7 +1,7 @@
 # Game Rules
 
-This document is the source of truth for how the game works. Rules that are
-still undecided are listed under [Open questions](#open-questions) at the end.
+This document is the source of truth for how the game works. The few things
+still open are listed under [Still open](#still-open) at the end.
 
 ## Overview
 
@@ -19,8 +19,22 @@ leaderboard. **Lower points are better.**
    The host's screen shows a **QR code** for the lobby.
 2. Players scan the QR code on their phone (or open the link on a computer)
    and land on the game website.
-3. Each player picks a **username** and joins the lobby.
+3. Each player picks a **username** and joins the lobby. Usernames are 1–20
+   characters and **unique within the lobby** (ignoring upper/lower case).
 4. The host decides when the game starts.
+5. **Joining mid-round:** a player who joins while a round is running watches
+   it and plays from the next round. The round they missed counts as last
+   place (see [Scoring](#scoring-and-leaderboard)).
+6. **Disconnects:** a player who loses connection (phone locked, network
+   drop) keeps their position, P&L and resting orders, and is still ranked.
+   Reopening the page on the **same device and browser** puts them back in
+   as the same player. On a different device they would have to join under
+   a new username.
+7. The host can **remove** a player from the lobby. Their resting orders are
+   cancelled and they disappear from the leaderboard.
+8. A lobby lives in the server's memory. It disappears when the server
+   restarts (for example after an update) or after 6 hours with nobody
+   connected, and the leaderboard goes with it.
 
 ## Game length
 
@@ -50,8 +64,9 @@ them. That's why every lobby has one of two host types:
   - *How many skyscrapers does Hong Kong have?*
   - *How many people live in the Cayman Islands?*
   - *How many people on Earth work at trading firms?*
-- The game ships with a **large built-in question bank**. By default it picks
-  a question at random.
+- The game ships with a **built-in question bank** (108 questions). By default
+  it picks a question at random. A question is **never repeated within a
+  lobby**; a new lobby can draw from the whole bank again.
 - A **passive host** can write custom questions in advance. These go to the
   **front of the queue** and are played before any random ones.
 - All players see the same question at the same time.
@@ -73,6 +88,11 @@ The hint uses the best bid and ask at exactly 1:00. A player can shape the
 hint with their own quotes just before 1:00, for example by quoting tightly
 around their own guess. That's intentional and part of the game.
 
+**Empty or one-sided book at 1:00:** a missing side counts as unbounded, and a
+true value equal to the best bid or ask counts as inside. So with no asks,
+"inside" means *at or above the best bid*; with no bids, *at or below the best
+ask*; with an empty book the answer is always "inside".
+
 ## Trading
 
 All trading happens through one **central order book**, which looks and
@@ -88,7 +108,16 @@ behaves like a real exchange order book.
   submit a new one to stay in the market.
 - **One bid and one ask per player.** A player can have at most one bid and
   one ask in the book at the same time. Submitting a new bid replaces their
-  current bid, and the same goes for asks.
+  current bid, and the same goes for asks. A replaced order goes to the back
+  of the queue at its price.
+- **Matching:** price-time priority. The best price trades first; at the same
+  price, the earlier order trades first. A trade happens at the price of the
+  order that was already resting in the book.
+- **No trading with yourself:** an order that would trade against the
+  player's own order on the other side is rejected, and their existing order
+  stays. Move or cancel the other order first.
+- **Cancel:** players can cancel their bid, ask or both at any time while the
+  market is open. All resting orders are cancelled when the market closes.
 - **Prices:** any positive number with **at most 2 decimal places**, so the
   smallest price step is 0.01.
 - **Live book:** the order book shows live prices to everyone, so all players
@@ -108,7 +137,8 @@ A player's P&L for the round is the sum over all of their trades.
 ## Scoring and leaderboard
 
 - After each round, **every player in the lobby** is ranked by P&L. The
-  **highest P&L gets 1 point**, second gets 2 points, and so on.
+  **highest P&L gets 1 point**, second gets 2 points, and so on. Tied P&L
+  shares the better rank (1, 2, 2, 4).
 - Nobody can skip a round to avoid points. A player who doesn't trade has a
   P&L of 0 and is ranked like everyone else, which usually puts them around
   the middle.
@@ -134,51 +164,26 @@ A player's P&L for the round is the sum over all of their trades.
   round ranking.
 - **Leaderboard:** shown after every round: each player's profit that round,
   points that round, total points and total profit.
+- **Host screen** (laptop / projector): QR code, players, start and next-round
+  controls, the live order book, and a **market chart** of the best bid and
+  ask over the round, with the answer shown after the round.
 
-## Open questions
+## Still open
 
-These rules aren't decided yet. Each comes with a suggested default.
+- **Answer quality.** Every built-in question needs a reliable answer with a
+  source and a reference date, plus clear units. The 108 questions have
+  sources and dates, but their answers still need checking by a person
+  (`uv run python scripts/review_questions.py`).
+- **Inactivity** (from the README's later plans): a player who never trades
+  scores 0 P&L, which usually lands mid-table. A penalty, or a requirement to
+  keep a quote in the market, would push everyone to make markets.
 
-### Trading mechanics
+## Decided
 
-1. **Matching rules.** *Suggestion: standard price-time priority (better
-   price fills first, then earlier orders), and a player's own bid and ask
-   can never trade against each other.*
-2. **Cancel and amend.** *Suggestion: players can cancel or replace their
-   own resting orders at any time. All open orders are cancelled when the
-   market closes.*
-
-### The 1-minute hint
-
-3. **Empty or one-sided book.** What does the hint say if there are no bids,
-   no asks, or neither at 1:00? *Suggestion: a missing side counts as
-   unbounded. For example, with no asks, "inside" means above the best bid.*
-
-### Scoring
-
-4. **Ties.** *Suggestion: tied P&L shares the better rank (1, 2, 2, 4).*
-5. **Leaderboard lifetime.** Does it reset when the lobby closes, or carry
-   across sessions?
-
-### Lobby and players
-
-6. **Joining mid-round.** *Suggestion: late joiners watch the current round
-   and start playing from the next one.*
-7. **Disconnects.** *Suggestion: a player who disconnects keeps their
-   position and P&L and can rejoin with the same username.*
-8. **Duplicate usernames.** *Suggestion: usernames must be unique within a
-   lobby.*
-
-### Questions
-
-9. **Answer quality.** Every built-in question needs a reliable answer with
-    a source and a reference date (for example "as of 2024"), plus clear
-    units in the question text.
-10. **No repeats.** *Suggestion: a question isn't repeated within the same
-    session.*
-
-### Hosting
-
-11. **Where does it run?** Phones joining by QR code need to reach the
-    server. One option is running it on a laptop, with everyone on the same
-    Wi-Fi. The other is hosting it online so people can join from anywhere.
+The questions that used to be open here are now rules above: matching and
+cancels ([Trading](#trading)), the hint with an empty or one-sided book
+([Round flow](#round-flow)), ties and missed rounds
+([Scoring](#scoring-and-leaderboard)), leaderboard lifetime, joining
+mid-round, disconnects and duplicate usernames ([Lobby](#lobby)), no repeated
+questions ([Questions](#questions)), and hosting: the game runs online at
+https://beta-sigma-mm.fly.dev so people can join from anywhere.

@@ -3,8 +3,8 @@
 A live, multiplayer **market making game** built around Fermi estimates, played
 in the browser on a computer or a phone.
 
-> **Status:** early development. The project skeleton is in place; the game
-> itself is being built.
+> **Status:** playable and live at https://beta-sigma-mm.fly.dev. Built-in
+> question answers still need checking (see "Question bank").
 
 ## How it works
 
@@ -64,7 +64,8 @@ Ideas for after the core game works:
 ├── data/
 │   └── questions.json  # Built-in question bank (see "Question bank" below)
 ├── scripts/
-│   └── review_questions.py  # List / mark-verified questions in the bank
+│   ├── review_questions.py  # List / mark-verified questions in the bank
+│   └── bots.py       # Load test: simulated players play full rounds
 ├── static/           # Frontend: plain HTML, CSS and JS, no build step
 │   ├── index.html    # Start page: join with a code, or create a lobby
 │   ├── play.html     # Player screen (served at /j/<CODE>)
@@ -124,6 +125,9 @@ First time:
    (or `fly apps create <name>`).
 4. Deploy: `fly deploy`, then check https://&lt;name&gt;.fly.dev/healthz.
 5. Make sure only one machine exists: `fly scale count 1`.
+
+To load-test a server (not while people are playing), run
+`uv run python scripts/bots.py --url https://<name>.fly.dev --players 30`.
 
 After that, `fly deploy` ships the current code. Useful commands:
 `fly status`, `fly logs`, and `fly machine stop` / `fly machine start` to
