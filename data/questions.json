@@ -970,5 +970,1094 @@
     "source": "European Central Bank (Bulgaria joined 1 January 2026)",
     "as_of": "2026",
     "verified": false
+  },
+  {
+    "id": "fin-001",
+    "text": "What did the S&P 500 close at on 31 December 2024?",
+    "unit": "",
+    "answer": 5881.63,
+    "source": "S&P Dow Jones Indices",
+    "as_of": "31 December 2024",
+    "verified": false
+  },
+  {
+    "id": "fin-002",
+    "text": "What did the S&P 500 close at on 29 December 2023, the last trading day of 2023?",
+    "unit": "",
+    "answer": 4769.83,
+    "source": "S&P Dow Jones Indices",
+    "as_of": "29 December 2023",
+    "verified": false
+  },
+  {
+    "id": "fin-003",
+    "text": "What did the S&P 500 close at on 31 December 2019?",
+    "unit": "",
+    "answer": 3230.78,
+    "source": "S&P Dow Jones Indices",
+    "as_of": "31 December 2019",
+    "verified": false
+  },
+  {
+    "id": "fin-004",
+    "text": "What did the S&P 500 close at on 9 March 2009, the low of the financial crisis?",
+    "unit": "",
+    "answer": 676.53,
+    "source": "S&P Dow Jones Indices",
+    "as_of": "9 March 2009",
+    "verified": false
+  },
+  {
+    "id": "fin-005",
+    "text": "What did the Dow Jones Industrial Average close at on 31 December 2024?",
+    "unit": "",
+    "answer": 42544.22,
+    "source": "S&P Dow Jones Indices",
+    "as_of": "31 December 2024",
+    "verified": false
+  },
+  {
+    "id": "fin-006",
+    "text": "What did the Nasdaq Composite close at on 31 December 2024?",
+    "unit": "",
+    "answer": 19310.79,
+    "source": "Nasdaq",
+    "as_of": "31 December 2024",
+    "verified": false
+  },
+  {
+    "id": "fin-007",
+    "text": "What did the Nasdaq Composite close at on 10 March 2000, the peak of the dot-com bubble?",
+    "unit": "",
+    "answer": 5048.62,
+    "source": "Nasdaq",
+    "as_of": "10 March 2000",
+    "verified": false
+  },
+  {
+    "id": "fin-008",
+    "text": "By how many percent did the Dow Jones fall on Black Monday, 19 October 1987?",
+    "unit": "",
+    "answer": 22.61,
+    "source": "Wikipedia: Black Monday (1987)",
+    "as_of": "19 October 1987",
+    "verified": false
+  },
+  {
+    "id": "fin-009",
+    "text": "What was the VIX's record closing level, reached on 16 March 2020?",
+    "unit": "",
+    "answer": 82.69,
+    "source": "Cboe",
+    "as_of": "16 March 2020",
+    "verified": false
+  },
+  {
+    "id": "fin-010",
+    "text": "By how many percent did the S&P 500 fall on 16 March 2020?",
+    "unit": "",
+    "answer": 11.98,
+    "source": "S&P Dow Jones Indices",
+    "as_of": "16 March 2020",
+    "verified": false
+  },
+  {
+    "id": "fin-011",
+    "text": "What was GameStop's intraday high on 28 January 2021 (before the 2022 stock split)?",
+    "unit": "USD per share",
+    "answer": 483,
+    "source": "Wikipedia: GameStop short squeeze",
+    "as_of": "28 January 2021",
+    "verified": false
+  },
+  {
+    "id": "fin-012",
+    "text": "What was the record intraday price of WTI crude oil in July 2008?",
+    "unit": "USD per barrel",
+    "answer": 147.27,
+    "source": "Wikipedia: 2000s energy crisis",
+    "as_of": "2008",
+    "verified": false
+  },
+  {
+    "id": "fin-013",
+    "text": "What was the EUR/USD exchange rate at its all-time high in July 2008?",
+    "unit": "US cents per euro",
+    "answer": 160.38,
+    "source": "ECB / Wikipedia: Euro",
+    "as_of": "2008",
+    "verified": false
+  },
+  {
+    "id": "fin-014",
+    "text": "What was the highest level of the ECB deposit facility rate in 2023–2024?",
+    "unit": "percent",
+    "answer": 4,
+    "source": "European Central Bank",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "fin-015",
+    "text": "What was the upper bound of the US Fed funds target rate at its 2023 peak?",
+    "unit": "percent",
+    "answer": 5.5,
+    "source": "Federal Reserve",
+    "as_of": "2023",
+    "verified": false
+  },
+  {
+    "id": "fin-016",
+    "text": "What was the peak year-on-year US CPI inflation in June 2022?",
+    "unit": "percent",
+    "answer": 9.1,
+    "source": "US Bureau of Labor Statistics",
+    "as_of": "2022",
+    "verified": false
+  },
+  {
+    "id": "fin-017",
+    "text": "How many points did the Dow Jones fall intraday at the worst moment of the Flash Crash on 6 May 2010?",
+    "unit": "",
+    "answer": 998.5,
+    "source": "Wikipedia: 2010 flash crash",
+    "as_of": "6 May 2010",
+    "verified": false
+  },
+  {
+    "id": "fin-019",
+    "text": "In what year was the Dutch East India Company (VOC) founded, creating the first tradable shares in Amsterdam?",
+    "unit": "",
+    "answer": 1602,
+    "source": "Wikipedia: Dutch East India Company",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "fin-020",
+    "text": "In what year was the Bank of England founded?",
+    "unit": "",
+    "answer": 1694,
+    "source": "Bank of England",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "fin-021",
+    "text": "In what year did the South Sea Bubble burst?",
+    "unit": "",
+    "answer": 1720,
+    "source": "Wikipedia: South Sea Company",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "fin-022",
+    "text": "In what year did Dutch tulip mania collapse?",
+    "unit": "",
+    "answer": 1637,
+    "source": "Wikipedia: Tulip mania",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "fin-023",
+    "text": "In what year was Lehman Brothers founded?",
+    "unit": "",
+    "answer": 1850,
+    "source": "Wikipedia: Lehman Brothers",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "fin-024",
+    "text": "In what year was the Black–Scholes option pricing paper published?",
+    "unit": "",
+    "answer": 1973,
+    "source": "Wikipedia: Black–Scholes model",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "fin-025",
+    "text": "In what year was Long-Term Capital Management bailed out?",
+    "unit": "",
+    "answer": 1998,
+    "source": "Wikipedia: Long-Term Capital Management",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "fin-026",
+    "text": "In what year did the Dow Jones first close above 10,000?",
+    "unit": "",
+    "answer": 1999,
+    "source": "Wikipedia: Dow Jones Industrial Average",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "fin-027",
+    "text": "In what year did the first US ETF, the SPDR S&P 500 (SPY), start trading?",
+    "unit": "",
+    "answer": 1993,
+    "source": "State Street",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "fin-028",
+    "text": "In what year was Optiver founded?",
+    "unit": "",
+    "answer": 1986,
+    "source": "Optiver",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "fin-029",
+    "text": "In what year was IMC Trading founded?",
+    "unit": "",
+    "answer": 1989,
+    "source": "IMC",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "fin-030",
+    "text": "In what year was Jane Street founded?",
+    "unit": "",
+    "answer": 2000,
+    "source": "Jane Street",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "fin-031",
+    "text": "In what year was Citadel founded?",
+    "unit": "",
+    "answer": 1990,
+    "source": "Citadel",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "fin-032",
+    "text": "In what year was Susquehanna International Group (SIG) founded?",
+    "unit": "",
+    "answer": 1987,
+    "source": "SIG",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "fin-033",
+    "text": "In what year was Flow Traders founded?",
+    "unit": "",
+    "answer": 2004,
+    "source": "Flow Traders",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "fin-034",
+    "text": "In what year was Renaissance Technologies founded?",
+    "unit": "",
+    "answer": 1982,
+    "source": "Wikipedia: Renaissance Technologies",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "fin-035",
+    "text": "What was Apple's IPO price per share in December 1980?",
+    "unit": "USD",
+    "answer": 22,
+    "source": "Apple",
+    "as_of": "1980",
+    "verified": false
+  },
+  {
+    "id": "fin-036",
+    "text": "In what year did Apple first reach a market capitalization of 1 trillion USD?",
+    "unit": "",
+    "answer": 2018,
+    "source": "Wikipedia: Apple Inc.",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "fin-037",
+    "text": "In what year did Nvidia first reach a market capitalization of 1 trillion USD?",
+    "unit": "",
+    "answer": 2023,
+    "source": "Wikipedia: Nvidia",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "fin-039",
+    "text": "Every how many blocks does the bitcoin block reward halve?",
+    "unit": "thousands of blocks",
+    "answer": 210,
+    "source": "Bitcoin protocol",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "fin-041",
+    "text": "In what year did euro banknotes and coins enter circulation?",
+    "unit": "",
+    "answer": 2002,
+    "source": "European Central Bank",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "fin-042",
+    "text": "In what year was Warren Buffett born?",
+    "unit": "",
+    "answer": 1930,
+    "source": "Wikipedia: Warren Buffett",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "fin-043",
+    "text": "In what year was the Cboe Volatility Index (VIX) introduced?",
+    "unit": "",
+    "answer": 1993,
+    "source": "Cboe",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "math-001",
+    "text": "How many prime numbers are there below 1,000?",
+    "unit": "",
+    "answer": 168,
+    "source": "Prime-counting function",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "math-002",
+    "text": "How many prime numbers are there below 10,000?",
+    "unit": "",
+    "answer": 1229,
+    "source": "Prime-counting function",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "math-003",
+    "text": "How many digits does 100! (100 factorial) have?",
+    "unit": "",
+    "answer": 158,
+    "source": "Calculation",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "math-004",
+    "text": "How many digits does 52! (the number of ways to shuffle a deck of cards) have?",
+    "unit": "",
+    "answer": 68,
+    "source": "Calculation",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "math-005",
+    "text": "What is the expected number of rolls of a fair die until you've seen all six faces?",
+    "unit": "",
+    "answer": 14.7,
+    "source": "Coupon collector's problem",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "math-006",
+    "text": "In a group of 23 people, what is the probability (in percent) that at least two share a birthday?",
+    "unit": "",
+    "answer": 50.73,
+    "source": "Birthday problem",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "math-007",
+    "text": "What is the smallest group size for which the chance of a shared birthday is at least 99%?",
+    "unit": "",
+    "answer": 57,
+    "source": "Birthday problem",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "math-008",
+    "text": "How many different chess games are possible after both players have made 2 moves (4 plies)?",
+    "unit": "",
+    "answer": 197281,
+    "source": "Chess perft numbers",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "math-009",
+    "text": "How many different 5-card poker hands are there?",
+    "unit": "thousands",
+    "answer": 2598.96,
+    "source": "Combinatorics: C(52,5)",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "math-010",
+    "text": "How many full houses would you expect in 100,000 dealt 5-card poker hands?",
+    "unit": "",
+    "answer": 144.06,
+    "source": "Combinatorics",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "math-011",
+    "text": "What is e to the power π?",
+    "unit": "",
+    "answer": 23.14,
+    "source": "Calculation",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "math-012",
+    "text": "What is π to the power e?",
+    "unit": "",
+    "answer": 22.46,
+    "source": "Calculation",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "math-013",
+    "text": "What is the expected number of fair coin flips until you get two heads in a row?",
+    "unit": "",
+    "answer": 6,
+    "source": "Calculation",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "math-014",
+    "text": "What is 2 to the power 64?",
+    "unit": "×10^18",
+    "answer": 18.45,
+    "source": "Calculation",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "math-015",
+    "text": "How many positions can a Rubik's cube be in?",
+    "unit": "×10^18",
+    "answer": 43.25,
+    "source": "Wikipedia: Rubik's Cube",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "math-016",
+    "text": "What is the sum 1 + 1/2 + 1/3 + ... + 1/100?",
+    "unit": "",
+    "answer": 5.19,
+    "source": "Harmonic number H_100",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "math-017",
+    "text": "How many positive perfect squares are smaller than one million?",
+    "unit": "",
+    "answer": 999,
+    "source": "Calculation",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "math-018",
+    "text": "How many times do you write the digit 1 when writing all whole numbers from 1 to 1,000?",
+    "unit": "",
+    "answer": 301,
+    "source": "Calculation",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "sci-002",
+    "text": "What is the Avogadro constant?",
+    "unit": "×10^23 per mole",
+    "answer": 6.02,
+    "source": "SI definition",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "sci-003",
+    "text": "What is the Planck constant?",
+    "unit": "×10^-34 J·s",
+    "answer": 6.63,
+    "source": "SI definition",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "sci-004",
+    "text": "What is the inverse of the fine-structure constant (1/α)?",
+    "unit": "",
+    "answer": 137.04,
+    "source": "CODATA",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "sci-005",
+    "text": "What is the ratio of the proton mass to the electron mass?",
+    "unit": "",
+    "answer": 1836.15,
+    "source": "CODATA",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "sci-006",
+    "text": "What is the rest mass of the electron?",
+    "unit": "keV/c²",
+    "answer": 511,
+    "source": "CODATA",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "sci-007",
+    "text": "What is the mass of the Higgs boson?",
+    "unit": "GeV/c²",
+    "answer": 125.2,
+    "source": "Particle Data Group",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "sci-008",
+    "text": "What is the circumference of the Large Hadron Collider at CERN?",
+    "unit": "km",
+    "answer": 26.7,
+    "source": "CERN",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "sci-009",
+    "text": "What is the boiling point of liquid nitrogen at 1 atmosphere?",
+    "unit": "kelvin",
+    "answer": 77.36,
+    "source": "Wikipedia: Liquid nitrogen",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "sci-010",
+    "text": "What is the melting point of tungsten?",
+    "unit": "°C",
+    "answer": 3422,
+    "source": "Wikipedia: Tungsten",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "sci-011",
+    "text": "What is the density of gold?",
+    "unit": "g/cm³",
+    "answer": 19.32,
+    "source": "Wikipedia: Gold",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "sci-015",
+    "text": "What is the speed of sound in dry air at 20 °C?",
+    "unit": "m/s",
+    "answer": 343,
+    "source": "Wikipedia: Speed of sound",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "sci-016",
+    "text": "What is the surface gravity on the Moon?",
+    "unit": "m/s²",
+    "answer": 1.62,
+    "source": "NASA",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "sci-018",
+    "text": "What is the half-life of carbon-14?",
+    "unit": "years",
+    "answer": 5730,
+    "source": "Wikipedia: Carbon-14",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "sci-020",
+    "text": "How many neurons are in the human brain?",
+    "unit": "billion",
+    "answer": 86,
+    "source": "Azevedo et al. (2009)",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "sci-021",
+    "text": "How many confirmed moons did Jupiter have at the end of 2024?",
+    "unit": "",
+    "answer": 95,
+    "source": "NASA",
+    "as_of": "end of 2024",
+    "verified": false
+  },
+  {
+    "id": "sci-024",
+    "text": "How far does light travel in one nanosecond?",
+    "unit": "cm",
+    "answer": 29.98,
+    "source": "Calculation",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "sci-026",
+    "text": "How long does sunlight take to reach the Earth?",
+    "unit": "seconds",
+    "answer": 499,
+    "source": "Calculation from 1 AU",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "sci-027",
+    "text": "What is the temperature of the cosmic microwave background?",
+    "unit": "kelvin",
+    "answer": 2.73,
+    "source": "Fixsen (2009)",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "sci-028",
+    "text": "What is the mass of the Earth?",
+    "unit": "×10^24 kg",
+    "answer": 5.97,
+    "source": "NASA",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "be-002",
+    "text": "How many municipalities did Belgium have in 2024?",
+    "unit": "",
+    "answer": 581,
+    "source": "Statbel",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "be-004",
+    "text": "How long is the Belgian coastline?",
+    "unit": "km",
+    "answer": 66.5,
+    "source": "Wikipedia: Geography of Belgium",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "be-006",
+    "text": "How tall is the Atomium in Brussels?",
+    "unit": "metres",
+    "answer": 102,
+    "source": "Atomium",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "be-007",
+    "text": "In what year was the Atomium built, for the Brussels World's Fair?",
+    "unit": "",
+    "answer": 1958,
+    "source": "Atomium",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "be-008",
+    "text": "In what year did Belgium become independent?",
+    "unit": "",
+    "answer": 1830,
+    "source": "Wikipedia: Belgian Revolution",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "be-009",
+    "text": "In what year did the first railway in continental Europe open, between Brussels and Mechelen?",
+    "unit": "",
+    "answer": 1835,
+    "source": "Wikipedia: Rail transport in Belgium",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "be-010",
+    "text": "In what year could Belgian women first vote in national elections?",
+    "unit": "",
+    "answer": 1948,
+    "source": "Wikipedia: Women's suffrage in Belgium",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "be-011",
+    "text": "How many seats does the Belgian Chamber of Representatives have?",
+    "unit": "",
+    "answer": 150,
+    "source": "Belgian Federal Parliament",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "be-012",
+    "text": "How many seats does the Flemish Parliament have?",
+    "unit": "",
+    "answer": 124,
+    "source": "Flemish Parliament",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "be-013",
+    "text": "How many kings has Belgium had, including King Philippe?",
+    "unit": "",
+    "answer": 7,
+    "source": "Wikipedia: Monarchy of Belgium",
+    "as_of": "2025",
+    "verified": false
+  },
+  {
+    "id": "be-014",
+    "text": "How many Tour de France stages did Eddy Merckx win?",
+    "unit": "",
+    "answer": 34,
+    "source": "Wikipedia: Eddy Merckx",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "be-015",
+    "text": "In what year did Tintin first appear?",
+    "unit": "",
+    "answer": 1929,
+    "source": "Wikipedia: Tintin",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "be-016",
+    "text": "How long is one lap of the Spa-Francorchamps circuit?",
+    "unit": "metres",
+    "answer": 7004,
+    "source": "Circuit de Spa-Francorchamps",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "be-017",
+    "text": "How tall is the Manneken Pis statue?",
+    "unit": "cm",
+    "answer": 55.5,
+    "source": "Wikipedia: Manneken Pis",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "be-018",
+    "text": "In what year was the Ghent Altarpiece by the Van Eyck brothers completed?",
+    "unit": "",
+    "answer": 1432,
+    "source": "Wikipedia: Ghent Altarpiece",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "leu-002",
+    "text": "How many statues are on the facade of Leuven's Town Hall?",
+    "unit": "",
+    "answer": 236,
+    "source": "Visit Leuven",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "leu-003",
+    "text": "In what year was the construction of Leuven's Town Hall completed?",
+    "unit": "",
+    "answer": 1469,
+    "source": "Wikipedia: Leuven Town Hall",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "leu-004",
+    "text": "In what year did German troops burn the Leuven University Library during World War I?",
+    "unit": "",
+    "answer": 1914,
+    "source": "KU Leuven",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "leu-005",
+    "text": "How tall is the tower of the Leuven University Library on the Ladeuzeplein?",
+    "unit": "metres",
+    "answer": 87,
+    "source": "KU Leuven",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "leu-006",
+    "text": "Which year does Stella Artois put on its label as the start of its brewing history in Leuven?",
+    "unit": "",
+    "answer": 1366,
+    "source": "AB InBev",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "leu-007",
+    "text": "In what year was the university in Leuven split into a Dutch-speaking and a French-speaking university?",
+    "unit": "",
+    "answer": 1968,
+    "source": "Wikipedia: Leuven Vlaams",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "leu-008",
+    "text": "In what year was Fonske, the statue on the Rector De Somerplein, unveiled?",
+    "unit": "",
+    "answer": 1975,
+    "source": "Visit Leuven",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "leu-009",
+    "text": "In what year did Erasmus help found the Collegium Trilingue in Leuven?",
+    "unit": "",
+    "answer": 1517,
+    "source": "Wikipedia: Collegium Trilingue",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "leu-010",
+    "text": "In what year did KU Leuven professor Georges Lemaître publish his paper on the expanding universe?",
+    "unit": "",
+    "answer": 1927,
+    "source": "Wikipedia: Georges Lemaître",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "leu-011",
+    "text": "In what year did Leuven's Groot Begijnhof become a UNESCO World Heritage Site?",
+    "unit": "",
+    "answer": 1998,
+    "source": "UNESCO",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "leu-012",
+    "text": "In what year was AB InBev, headquartered in Leuven, formed by InBev buying Anheuser-Busch?",
+    "unit": "",
+    "answer": 2008,
+    "source": "AB InBev",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "geo-013",
+    "text": "How long is the Volga, Europe's longest river?",
+    "unit": "km",
+    "answer": 3530,
+    "source": "Wikipedia: Volga",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "geo-015",
+    "text": "What is the area of Luxembourg?",
+    "unit": "km²",
+    "answer": 2586,
+    "source": "Wikipedia: Luxembourg",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "geo-016",
+    "text": "How many time zones does France use, including its overseas territories?",
+    "unit": "",
+    "answer": 12,
+    "source": "Wikipedia: Time in France",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "geo-017",
+    "text": "How many official languages does the European Union have?",
+    "unit": "",
+    "answer": 24,
+    "source": "European Union",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "geo-018",
+    "text": "How many countries border Germany?",
+    "unit": "",
+    "answer": 9,
+    "source": "Wikipedia: Germany",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "cul-002",
+    "text": "What was Kelvin Kiptum's marathon world record (Chicago 2023)?",
+    "unit": "seconds",
+    "answer": 7235,
+    "source": "World Athletics",
+    "as_of": "2023",
+    "verified": false
+  },
+  {
+    "id": "cul-004",
+    "text": "How many Olympic medals did Michael Phelps win in total?",
+    "unit": "",
+    "answer": 28,
+    "source": "IOC",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "cul-006",
+    "text": "How many Formula 1 races had Lewis Hamilton won by the end of 2024?",
+    "unit": "",
+    "answer": 105,
+    "source": "Formula 1",
+    "as_of": "end of 2024",
+    "verified": false
+  },
+  {
+    "id": "cul-007",
+    "text": "How many Ballon d'Or awards had Lionel Messi won by the end of 2024?",
+    "unit": "",
+    "answer": 8,
+    "source": "France Football",
+    "as_of": "end of 2024",
+    "verified": false
+  },
+  {
+    "id": "cul-008",
+    "text": "How many Grand Slam singles titles had Novak Djokovic won by the end of 2024?",
+    "unit": "",
+    "answer": 24,
+    "source": "ATP",
+    "as_of": "end of 2024",
+    "verified": false
+  },
+  {
+    "id": "cul-009",
+    "text": "How many teams play in the 2026 FIFA World Cup?",
+    "unit": "",
+    "answer": 48,
+    "source": "FIFA",
+    "as_of": "2026",
+    "verified": false
+  },
+  {
+    "id": "cul-010",
+    "text": "What is the maximum break in snooker?",
+    "unit": "",
+    "answer": 147,
+    "source": "World Snooker",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "cul-011",
+    "text": "How many intersections are there on a standard 19×19 Go board?",
+    "unit": "",
+    "answer": 361,
+    "source": "Calculation",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "cul-013",
+    "text": "How many minutes of playing time does a regulation NBA game have?",
+    "unit": "",
+    "answer": 48,
+    "source": "NBA",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "cul-015",
+    "text": "In what year were the first Wimbledon Championships held?",
+    "unit": "",
+    "answer": 1877,
+    "source": "Wimbledon",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "cul-016",
+    "text": "How much did Avatar (2009) earn at the worldwide box office?",
+    "unit": "billion USD",
+    "answer": 2.92,
+    "source": "Box Office Mojo",
+    "as_of": "2024",
+    "verified": false
+  },
+  {
+    "id": "cul-021",
+    "text": "In what year did Tim Berners-Lee propose the World Wide Web at CERN?",
+    "unit": "",
+    "answer": 1989,
+    "source": "CERN",
+    "as_of": "-",
+    "verified": false
+  },
+  {
+    "id": "cul-022",
+    "text": "How tall is the Mona Lisa painting?",
+    "unit": "cm",
+    "answer": 77,
+    "source": "Louvre",
+    "as_of": "-",
+    "verified": false
   }
 ]

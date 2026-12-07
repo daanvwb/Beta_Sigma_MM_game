@@ -64,7 +64,7 @@ them. That's why every lobby has one of two host types:
   - *How many skyscrapers does Hong Kong have?*
   - *How many people live in the Cayman Islands?*
   - *How many people on Earth work at trading firms?*
-- The game ships with a **built-in question bank** (108 questions). By default
+- The game ships with a **built-in question bank** (229 questions, including finance, maths, science, Belgium and Leuven sets). By default
   it picks a question at random. A question is **never repeated within a
   lobby**; a new lobby can draw from the whole bank again.
 - A **passive host** can write custom questions in advance. These go to the
@@ -171,7 +171,7 @@ A player's P&L for the round is the sum over all of their trades.
 ## Still open
 
 - **Answer quality.** Every built-in question needs a reliable answer with a
-  source and a reference date, plus clear units. The 108 questions have
+  source and a reference date, plus clear units. The 229 questions have
   sources and dates, but their answers still need checking by a person
   (`uv run python scripts/review_questions.py`).
 - **Inactivity** (from the README's later plans): a player who never trades
