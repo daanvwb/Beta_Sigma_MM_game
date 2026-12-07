@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beta Sigma Market Making · Big screen</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="screen">
+    <div class="head">
+      <div class="brand">Beta Sigma <span>Market Making</span></div>
+      <div class="meta">
+        <span class="muted" id="round-label"></span>
+        <span class="muted">PIN <span class="mono gold" id="pin"></span></span>
+        <span class="dot" id="conn"></span>
+        <span class="timer" id="timer"></span>
+      </div>
+    </div>
+
+    <!-- Lobby: QR code and who has joined -->
+    <section class="screen-lobby" id="lobby" hidden>
+      <div class="qr"><img id="qr" alt="QR code to join"></div>
+      <div>
+        <div class="muted" style="font-size:3vh">Scan to join, or go to</div>
+        <div class="url" id="join-url"></div>
+        <div class="muted" style="font-size:3vh; margin-top:2vh">and enter PIN</div>
+        <div class="pin" id="big-pin"></div>
+        <div class="muted" style="font-size:2.6vh; margin-top:3vh" id="lobby-status"></div>
+        <div class="chips" id="lobby-players"></div>
+        <p class="ask" id="url-warning" hidden style="font-size:2.2vh"></p>
+      </div>
+    </section>
+
+    <!-- A round is running -->
+    <section id="round-head" hidden>
+      <div class="question" id="question"></div>
+      <div class="progress" style="margin-top:1.5vh"><div id="progress"></div></div>
+    </section>
+    <section class="screen-round" id="round" hidden>
+      <div class="left">
+        <div class="market">
+          <div class="side bid" id="bid-box"><div class="label">Best bid</div><div class="price" id="best-bid">–</div></div>
+          <div class="side ask" id="ask-box"><div class="label">Best ask</div><div class="price" id="best-ask">–</div></div>
+        </div>
+        <div class="hint" id="hint"></div>
+        <div class="card spread" style="font-size:3vh">
+          <span>Last trade <strong class="mono" id="last-trade">–</strong></span>
+          <span class="muted" id="trade-stats"></span>
+        </div>
+        <div class="card" style="flex:1; overflow:hidden; min-height:0">
+          <ul class="list tape" id="tape"></ul>
+        </div>
+      </div>
+      <div class="right">
+        <svg class="chart" id="chart"></svg>
+      </div>
+    </section>
+
+    <!-- Results: first the round, then the leaderboard -->
+    <section class="screen-results" id="results" hidden>
+      <div class="stack" style="display:flex; flex-direction:column; min-height:0">
+        <div class="muted" style="font-size:2.6vh" id="result-question"></div>
+        <div>
+          <div class="muted" style="font-size:2.6vh">The answer</div>
+          <div class="answer reveal" id="answer"></div>
+          <div class="muted small" id="answer-source" style="font-size:1.9vh"></div>
+        </div>
+        <svg class="chart" id="result-chart"></svg>
+        <div class="awards" id="awards"></div>
+      </div>
+      <div class="card" style="overflow:hidden">
+        <div class="spread"><h2 id="table-title">Round ranking</h2><span class="muted" id="next-in"></span></div>
+        <table id="table"></table>
+      </div>
+    </section>
+
+    <!-- Game over -->
+    <section id="finished" hidden style="flex:1; display:flex; flex-direction:column">
+      <h1 class="center" style="font-size:6vh">Final standings</h1>
+      <p class="center muted" id="ended-reason"></p>
+      <div class="podium" id="podium"></div>
+      <div class="card" style="overflow:hidden; flex:1"><table id="final-table"></table></div>
+    </section>
+  </div>
+  <div class="overlay" id="paused" hidden>PAUSED</div>
+  <script type="module" src="/static/screen.js"></script>
+</body>
+</html>

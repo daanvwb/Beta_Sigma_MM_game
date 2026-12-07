@@ -1,0 +1,1161 @@
+[
+  {
+    "id": "fin-001",
+    "category": "finance",
+    "text": "What did the S&P 500 close at on 31 December 2024?",
+    "answer": 5881.63,
+    "source": "S&P Dow Jones Indices"
+  },
+  {
+    "id": "fin-002",
+    "category": "finance",
+    "text": "What did the S&P 500 close at on 29 December 2023, the last trading day of 2023?",
+    "answer": 4769.83,
+    "source": "S&P Dow Jones Indices"
+  },
+  {
+    "id": "fin-003",
+    "category": "finance",
+    "text": "What did the S&P 500 close at on 31 December 2019?",
+    "answer": 3230.78,
+    "source": "S&P Dow Jones Indices"
+  },
+  {
+    "id": "fin-004",
+    "category": "finance",
+    "text": "What did the S&P 500 close at on 9 March 2009, the low of the financial crisis?",
+    "answer": 676.53,
+    "source": "S&P Dow Jones Indices"
+  },
+  {
+    "id": "fin-005",
+    "category": "finance",
+    "text": "What did the Dow Jones Industrial Average close at on 31 December 2024?",
+    "answer": 42544.22,
+    "source": "S&P Dow Jones Indices"
+  },
+  {
+    "id": "fin-006",
+    "category": "finance",
+    "text": "What did the Nasdaq Composite close at on 31 December 2024?",
+    "answer": 19310.79,
+    "source": "Nasdaq"
+  },
+  {
+    "id": "fin-007",
+    "category": "finance",
+    "text": "What did the Nasdaq Composite close at on 10 March 2000, the peak of the dot-com bubble?",
+    "answer": 5048.62,
+    "source": "Nasdaq"
+  },
+  {
+    "id": "fin-008",
+    "category": "finance",
+    "text": "By how many percent did the Dow Jones fall on Black Monday, 19 October 1987?",
+    "answer": 22.61,
+    "source": "Wikipedia: Black Monday (1987)"
+  },
+  {
+    "id": "fin-009",
+    "category": "finance",
+    "text": "What was the VIX's record closing level, reached on 16 March 2020?",
+    "answer": 82.69,
+    "source": "Cboe"
+  },
+  {
+    "id": "fin-010",
+    "category": "finance",
+    "text": "By how many percent did the S&P 500 fall on 16 March 2020?",
+    "answer": 11.98,
+    "source": "S&P Dow Jones Indices"
+  },
+  {
+    "id": "fin-011",
+    "category": "finance",
+    "text": "What was GameStop's intraday high on 28 January 2021, in USD per share (before the 2022 split)?",
+    "answer": 483,
+    "source": "Wikipedia: GameStop short squeeze"
+  },
+  {
+    "id": "fin-012",
+    "category": "finance",
+    "text": "What was the record intraday price of WTI crude oil in July 2008, in USD per barrel?",
+    "answer": 147.27,
+    "source": "Wikipedia: 2000s energy crisis"
+  },
+  {
+    "id": "fin-013",
+    "category": "finance",
+    "text": "What was the EUR/USD exchange rate at its all-time high in July 2008 (USD per euro)?",
+    "answer": 1.6038,
+    "source": "ECB / Wikipedia: Euro"
+  },
+  {
+    "id": "fin-014",
+    "category": "finance",
+    "text": "What was the highest level of the ECB deposit facility rate in 2023–2024, in percent?",
+    "answer": 4,
+    "source": "European Central Bank"
+  },
+  {
+    "id": "fin-015",
+    "category": "finance",
+    "text": "What was the upper bound of the US Fed funds target rate at its 2023 peak, in percent?",
+    "answer": 5.5,
+    "source": "Federal Reserve"
+  },
+  {
+    "id": "fin-016",
+    "category": "finance",
+    "text": "What was the peak year-on-year US CPI inflation in June 2022, in percent?",
+    "answer": 9.1,
+    "source": "US Bureau of Labor Statistics"
+  },
+  {
+    "id": "fin-017",
+    "category": "finance",
+    "text": "How many points did the Dow Jones fall intraday at the worst moment of the Flash Crash on 6 May 2010?",
+    "answer": 998.5,
+    "source": "Wikipedia: 2010 flash crash"
+  },
+  {
+    "id": "fin-018",
+    "category": "finance",
+    "text": "In what year was the New York Stock Exchange founded with the Buttonwood Agreement?",
+    "answer": 1792,
+    "source": "Wikipedia: New York Stock Exchange"
+  },
+  {
+    "id": "fin-019",
+    "category": "finance",
+    "text": "In what year was the Dutch East India Company (VOC) founded, creating the first tradable shares in Amsterdam?",
+    "answer": 1602,
+    "source": "Wikipedia: Dutch East India Company"
+  },
+  {
+    "id": "fin-020",
+    "category": "finance",
+    "text": "In what year was the Bank of England founded?",
+    "answer": 1694,
+    "source": "Bank of England"
+  },
+  {
+    "id": "fin-021",
+    "category": "finance",
+    "text": "In what year did the South Sea Bubble burst?",
+    "answer": 1720,
+    "source": "Wikipedia: South Sea Company"
+  },
+  {
+    "id": "fin-022",
+    "category": "finance",
+    "text": "In what year did Dutch tulip mania collapse?",
+    "answer": 1637,
+    "source": "Wikipedia: Tulip mania"
+  },
+  {
+    "id": "fin-023",
+    "category": "finance",
+    "text": "In what year was Lehman Brothers founded?",
+    "answer": 1850,
+    "source": "Wikipedia: Lehman Brothers"
+  },
+  {
+    "id": "fin-024",
+    "category": "finance",
+    "text": "In what year was the Black–Scholes option pricing paper published?",
+    "answer": 1973,
+    "source": "Wikipedia: Black–Scholes model"
+  },
+  {
+    "id": "fin-025",
+    "category": "finance",
+    "text": "In what year was Long-Term Capital Management bailed out?",
+    "answer": 1998,
+    "source": "Wikipedia: Long-Term Capital Management"
+  },
+  {
+    "id": "fin-026",
+    "category": "finance",
+    "text": "In what year did the Dow Jones first close above 10,000?",
+    "answer": 1999,
+    "source": "Wikipedia: Dow Jones Industrial Average"
+  },
+  {
+    "id": "fin-027",
+    "category": "finance",
+    "text": "In what year did the first US ETF, the SPDR S&P 500 (SPY), start trading?",
+    "answer": 1993,
+    "source": "State Street"
+  },
+  {
+    "id": "fin-028",
+    "category": "finance",
+    "text": "In what year was Optiver founded?",
+    "answer": 1986,
+    "source": "Optiver"
+  },
+  {
+    "id": "fin-029",
+    "category": "finance",
+    "text": "In what year was IMC Trading founded?",
+    "answer": 1989,
+    "source": "IMC"
+  },
+  {
+    "id": "fin-030",
+    "category": "finance",
+    "text": "In what year was Jane Street founded?",
+    "answer": 2000,
+    "source": "Jane Street"
+  },
+  {
+    "id": "fin-031",
+    "category": "finance",
+    "text": "In what year was Citadel founded?",
+    "answer": 1990,
+    "source": "Citadel"
+  },
+  {
+    "id": "fin-032",
+    "category": "finance",
+    "text": "In what year was Susquehanna International Group (SIG) founded?",
+    "answer": 1987,
+    "source": "SIG"
+  },
+  {
+    "id": "fin-033",
+    "category": "finance",
+    "text": "In what year was Flow Traders founded?",
+    "answer": 2004,
+    "source": "Flow Traders"
+  },
+  {
+    "id": "fin-034",
+    "category": "finance",
+    "text": "In what year was Renaissance Technologies founded?",
+    "answer": 1982,
+    "source": "Wikipedia: Renaissance Technologies"
+  },
+  {
+    "id": "fin-035",
+    "category": "finance",
+    "text": "What was Apple's IPO price per share in December 1980, in USD?",
+    "answer": 22,
+    "source": "Apple"
+  },
+  {
+    "id": "fin-036",
+    "category": "finance",
+    "text": "In what year did Apple first reach a market capitalization of 1 trillion USD?",
+    "answer": 2018,
+    "source": "Wikipedia: Apple Inc."
+  },
+  {
+    "id": "fin-037",
+    "category": "finance",
+    "text": "In what year did Nvidia first reach a market capitalization of 1 trillion USD?",
+    "answer": 2023,
+    "source": "Wikipedia: Nvidia"
+  },
+  {
+    "id": "fin-038",
+    "category": "finance",
+    "text": "What is the maximum number of bitcoins that will ever exist, in millions?",
+    "answer": 21,
+    "source": "Bitcoin whitepaper / protocol"
+  },
+  {
+    "id": "fin-039",
+    "category": "finance",
+    "text": "Every how many blocks does the bitcoin block reward halve? (in thousands of blocks)",
+    "answer": 210,
+    "source": "Bitcoin protocol"
+  },
+  {
+    "id": "fin-040",
+    "category": "finance",
+    "text": "How many countries used the euro as their currency on 1 January 2025?",
+    "answer": 20,
+    "source": "European Central Bank",
+    "as_of": "2025"
+  },
+  {
+    "id": "fin-041",
+    "category": "finance",
+    "text": "In what year did euro banknotes and coins enter circulation?",
+    "answer": 2002,
+    "source": "European Central Bank"
+  },
+  {
+    "id": "fin-042",
+    "category": "finance",
+    "text": "In what year was Warren Buffett born?",
+    "answer": 1930,
+    "source": "Wikipedia: Warren Buffett"
+  },
+  {
+    "id": "fin-043",
+    "category": "finance",
+    "text": "In what year was the Cboe Volatility Index (VIX) introduced?",
+    "answer": 1993,
+    "source": "Cboe"
+  },
+  {
+    "id": "math-001",
+    "category": "maths",
+    "text": "How many prime numbers are there below 1,000?",
+    "answer": 168,
+    "source": "Prime-counting function"
+  },
+  {
+    "id": "math-002",
+    "category": "maths",
+    "text": "How many prime numbers are there below 10,000?",
+    "answer": 1229,
+    "source": "Prime-counting function"
+  },
+  {
+    "id": "math-003",
+    "category": "maths",
+    "text": "How many digits does 100! (100 factorial) have?",
+    "answer": 158,
+    "source": "Calculation"
+  },
+  {
+    "id": "math-004",
+    "category": "maths",
+    "text": "How many digits does 52! (the number of ways to shuffle a deck of cards) have?",
+    "answer": 68,
+    "source": "Calculation"
+  },
+  {
+    "id": "math-005",
+    "category": "maths",
+    "text": "What is the expected number of rolls of a fair die until you've seen all six faces?",
+    "answer": 14.7,
+    "source": "Coupon collector's problem"
+  },
+  {
+    "id": "math-006",
+    "category": "maths",
+    "text": "In a group of 23 people, what is the probability (in percent) that at least two share a birthday?",
+    "answer": 50.73,
+    "source": "Birthday problem"
+  },
+  {
+    "id": "math-007",
+    "category": "maths",
+    "text": "What is the smallest group size for which the chance of a shared birthday is at least 99%?",
+    "answer": 57,
+    "source": "Birthday problem"
+  },
+  {
+    "id": "math-008",
+    "category": "maths",
+    "text": "How many different chess games are possible after both players have made 2 moves (4 plies)?",
+    "answer": 197281,
+    "source": "Chess perft numbers"
+  },
+  {
+    "id": "math-009",
+    "category": "maths",
+    "text": "How many different 5-card poker hands are there? (in thousands)",
+    "answer": 2598.96,
+    "source": "Combinatorics: C(52,5)"
+  },
+  {
+    "id": "math-010",
+    "category": "maths",
+    "text": "What is the probability (in percent) of being dealt a full house in 5-card poker?",
+    "answer": 0.1441,
+    "source": "Combinatorics"
+  },
+  {
+    "id": "math-011",
+    "category": "maths",
+    "text": "What is e to the power π?",
+    "answer": 23.1407,
+    "source": "Calculation"
+  },
+  {
+    "id": "math-012",
+    "category": "maths",
+    "text": "What is π to the power e?",
+    "answer": 22.4592,
+    "source": "Calculation"
+  },
+  {
+    "id": "math-013",
+    "category": "maths",
+    "text": "What is the expected number of fair coin flips until you get two heads in a row?",
+    "answer": 6,
+    "source": "Calculation"
+  },
+  {
+    "id": "math-014",
+    "category": "maths",
+    "text": "What is 2 to the power 64? (in units of 10^18)",
+    "answer": 18.4467,
+    "source": "Calculation"
+  },
+  {
+    "id": "math-015",
+    "category": "maths",
+    "text": "How many positions can a Rubik's cube be in? (in units of 10^18)",
+    "answer": 43.252,
+    "source": "Wikipedia: Rubik's Cube"
+  },
+  {
+    "id": "math-016",
+    "category": "maths",
+    "text": "What is the sum 1 + 1/2 + 1/3 + ... + 1/100?",
+    "answer": 5.1874,
+    "source": "Harmonic number H_100"
+  },
+  {
+    "id": "math-017",
+    "category": "maths",
+    "text": "How many positive perfect squares are smaller than one million?",
+    "answer": 999,
+    "source": "Calculation"
+  },
+  {
+    "id": "math-018",
+    "category": "maths",
+    "text": "How many times do you write the digit 1 when writing all whole numbers from 1 to 1,000?",
+    "answer": 301,
+    "source": "Calculation"
+  },
+  {
+    "id": "sci-001",
+    "category": "science",
+    "text": "What is the speed of light in vacuum, in km/s?",
+    "answer": 299792.458,
+    "source": "SI definition"
+  },
+  {
+    "id": "sci-002",
+    "category": "science",
+    "text": "What is the Avogadro constant? (in units of 10^23 per mole)",
+    "answer": 6.02214076,
+    "source": "SI definition"
+  },
+  {
+    "id": "sci-003",
+    "category": "science",
+    "text": "What is the Planck constant? (in units of 10^-34 J·s)",
+    "answer": 6.62607015,
+    "source": "SI definition"
+  },
+  {
+    "id": "sci-004",
+    "category": "science",
+    "text": "What is the inverse of the fine-structure constant (1/α)?",
+    "answer": 137.036,
+    "source": "CODATA"
+  },
+  {
+    "id": "sci-005",
+    "category": "science",
+    "text": "What is the ratio of the proton mass to the electron mass?",
+    "answer": 1836.15,
+    "source": "CODATA"
+  },
+  {
+    "id": "sci-006",
+    "category": "science",
+    "text": "What is the rest mass of the electron, in keV/c²?",
+    "answer": 511,
+    "source": "CODATA"
+  },
+  {
+    "id": "sci-007",
+    "category": "science",
+    "text": "What is the mass of the Higgs boson, in GeV/c²?",
+    "answer": 125.2,
+    "source": "Particle Data Group",
+    "as_of": "2024"
+  },
+  {
+    "id": "sci-008",
+    "category": "science",
+    "text": "What is the circumference of the Large Hadron Collider at CERN, in km?",
+    "answer": 26.7,
+    "source": "CERN"
+  },
+  {
+    "id": "sci-009",
+    "category": "science",
+    "text": "What is the boiling point of liquid nitrogen at 1 atmosphere, in kelvin?",
+    "answer": 77.36,
+    "source": "Wikipedia: Liquid nitrogen"
+  },
+  {
+    "id": "sci-010",
+    "category": "science",
+    "text": "What is the melting point of tungsten, in °C?",
+    "answer": 3422,
+    "source": "Wikipedia: Tungsten"
+  },
+  {
+    "id": "sci-011",
+    "category": "science",
+    "text": "What is the density of gold, in g/cm³?",
+    "answer": 19.32,
+    "source": "Wikipedia: Gold"
+  },
+  {
+    "id": "sci-012",
+    "category": "science",
+    "text": "What is the average distance from the Earth to the Moon? (in thousands of km)",
+    "answer": 384.4,
+    "source": "NASA"
+  },
+  {
+    "id": "sci-013",
+    "category": "science",
+    "text": "What is one astronomical unit (the Earth–Sun distance)? (in millions of km)",
+    "answer": 149.6,
+    "source": "IAU"
+  },
+  {
+    "id": "sci-014",
+    "category": "science",
+    "text": "How old is the universe, in billions of years?",
+    "answer": 13.8,
+    "source": "Planck collaboration"
+  },
+  {
+    "id": "sci-015",
+    "category": "science",
+    "text": "What is the speed of sound in dry air at 20 °C, in m/s?",
+    "answer": 343,
+    "source": "Wikipedia: Speed of sound"
+  },
+  {
+    "id": "sci-016",
+    "category": "science",
+    "text": "What is the surface gravity on the Moon, in m/s²?",
+    "answer": 1.62,
+    "source": "NASA"
+  },
+  {
+    "id": "sci-017",
+    "category": "science",
+    "text": "What is the escape velocity from the Earth's surface, in km/s?",
+    "answer": 11.2,
+    "source": "NASA"
+  },
+  {
+    "id": "sci-018",
+    "category": "science",
+    "text": "What is the half-life of carbon-14, in years?",
+    "answer": 5730,
+    "source": "Wikipedia: Carbon-14"
+  },
+  {
+    "id": "sci-019",
+    "category": "science",
+    "text": "How many bones are in the adult human body?",
+    "answer": 206,
+    "source": "Wikipedia: Human skeleton"
+  },
+  {
+    "id": "sci-020",
+    "category": "science",
+    "text": "How many neurons are in the human brain, in billions?",
+    "answer": 86,
+    "source": "Azevedo et al. (2009)"
+  },
+  {
+    "id": "sci-021",
+    "category": "science",
+    "text": "How many confirmed moons did Jupiter have at the end of 2024?",
+    "answer": 95,
+    "source": "NASA",
+    "as_of": "end of 2024"
+  },
+  {
+    "id": "sci-022",
+    "category": "science",
+    "text": "How many chemical elements are in the periodic table?",
+    "answer": 118,
+    "source": "IUPAC",
+    "as_of": "2024"
+  },
+  {
+    "id": "sci-023",
+    "category": "science",
+    "text": "What is the Earth's circumference at the equator, in km?",
+    "answer": 40075,
+    "source": "NASA"
+  },
+  {
+    "id": "sci-024",
+    "category": "science",
+    "text": "How far does light travel in one nanosecond, in cm?",
+    "answer": 29.98,
+    "source": "Calculation"
+  },
+  {
+    "id": "sci-025",
+    "category": "science",
+    "text": "What is the effective temperature of the Sun's surface, in kelvin?",
+    "answer": 5772,
+    "source": "IAU"
+  },
+  {
+    "id": "sci-026",
+    "category": "science",
+    "text": "How long does sunlight take to reach the Earth, in seconds?",
+    "answer": 499,
+    "source": "Calculation from 1 AU"
+  },
+  {
+    "id": "sci-027",
+    "category": "science",
+    "text": "What is the temperature of the cosmic microwave background, in kelvin?",
+    "answer": 2.7255,
+    "source": "Fixsen (2009)"
+  },
+  {
+    "id": "sci-028",
+    "category": "science",
+    "text": "What is the mass of the Earth? (in units of 10^24 kg)",
+    "answer": 5.972,
+    "source": "NASA"
+  },
+  {
+    "id": "be-001",
+    "category": "belgium",
+    "text": "What was the population of Belgium on 1 January 2024? (in thousands)",
+    "answer": 11763.65,
+    "source": "Statbel",
+    "as_of": "1 January 2024"
+  },
+  {
+    "id": "be-002",
+    "category": "belgium",
+    "text": "How many municipalities did Belgium have in 2024?",
+    "answer": 581,
+    "source": "Statbel",
+    "as_of": "2024"
+  },
+  {
+    "id": "be-003",
+    "category": "belgium",
+    "text": "How high is Signal de Botrange, the highest point in Belgium, in meters?",
+    "answer": 694,
+    "source": "Wikipedia: Signal de Botrange"
+  },
+  {
+    "id": "be-004",
+    "category": "belgium",
+    "text": "How long is the Belgian coastline, in km?",
+    "answer": 66.5,
+    "source": "Wikipedia: Geography of Belgium"
+  },
+  {
+    "id": "be-005",
+    "category": "belgium",
+    "text": "What is the area of Belgium, in km²?",
+    "answer": 30689,
+    "source": "Statbel"
+  },
+  {
+    "id": "be-006",
+    "category": "belgium",
+    "text": "How tall is the Atomium in Brussels, in meters?",
+    "answer": 102,
+    "source": "Atomium"
+  },
+  {
+    "id": "be-007",
+    "category": "belgium",
+    "text": "In what year was the Atomium built, for the Brussels World's Fair?",
+    "answer": 1958,
+    "source": "Atomium"
+  },
+  {
+    "id": "be-008",
+    "category": "belgium",
+    "text": "In what year did Belgium become independent?",
+    "answer": 1830,
+    "source": "Wikipedia: Belgian Revolution"
+  },
+  {
+    "id": "be-009",
+    "category": "belgium",
+    "text": "In what year did the first railway in continental Europe open, between Brussels and Mechelen?",
+    "answer": 1835,
+    "source": "Wikipedia: Rail transport in Belgium"
+  },
+  {
+    "id": "be-010",
+    "category": "belgium",
+    "text": "In what year could Belgian women first vote in national elections?",
+    "answer": 1948,
+    "source": "Wikipedia: Women's suffrage in Belgium"
+  },
+  {
+    "id": "be-011",
+    "category": "belgium",
+    "text": "How many seats does the Belgian Chamber of Representatives have?",
+    "answer": 150,
+    "source": "Belgian Federal Parliament"
+  },
+  {
+    "id": "be-012",
+    "category": "belgium",
+    "text": "How many seats does the Flemish Parliament have?",
+    "answer": 124,
+    "source": "Flemish Parliament"
+  },
+  {
+    "id": "be-013",
+    "category": "belgium",
+    "text": "How many kings has Belgium had, including King Philippe?",
+    "answer": 7,
+    "source": "Wikipedia: Monarchy of Belgium",
+    "as_of": "2025"
+  },
+  {
+    "id": "be-014",
+    "category": "belgium",
+    "text": "How many Tour de France stages did Eddy Merckx win?",
+    "answer": 34,
+    "source": "Wikipedia: Eddy Merckx"
+  },
+  {
+    "id": "be-015",
+    "category": "belgium",
+    "text": "In what year did Tintin first appear?",
+    "answer": 1929,
+    "source": "Wikipedia: Tintin"
+  },
+  {
+    "id": "be-016",
+    "category": "belgium",
+    "text": "How long is one lap of the Spa-Francorchamps circuit, in km?",
+    "answer": 7.004,
+    "source": "Circuit de Spa-Francorchamps"
+  },
+  {
+    "id": "be-017",
+    "category": "belgium",
+    "text": "How tall is the Manneken Pis statue, in cm?",
+    "answer": 55.5,
+    "source": "Wikipedia: Manneken Pis"
+  },
+  {
+    "id": "be-018",
+    "category": "belgium",
+    "text": "In what year was the Ghent Altarpiece by the Van Eyck brothers completed?",
+    "answer": 1432,
+    "source": "Wikipedia: Ghent Altarpiece"
+  },
+  {
+    "id": "leu-001",
+    "category": "leuven",
+    "text": "In what year was the University of Leuven founded?",
+    "answer": 1425,
+    "source": "KU Leuven"
+  },
+  {
+    "id": "leu-002",
+    "category": "leuven",
+    "text": "How many statues are on the facade of Leuven's Town Hall?",
+    "answer": 236,
+    "source": "Visit Leuven"
+  },
+  {
+    "id": "leu-003",
+    "category": "leuven",
+    "text": "In what year was the construction of Leuven's Town Hall completed?",
+    "answer": 1469,
+    "source": "Wikipedia: Leuven Town Hall"
+  },
+  {
+    "id": "leu-004",
+    "category": "leuven",
+    "text": "In what year did German troops burn the Leuven University Library during World War I?",
+    "answer": 1914,
+    "source": "KU Leuven"
+  },
+  {
+    "id": "leu-005",
+    "category": "leuven",
+    "text": "How tall is the tower of the Leuven University Library on the Ladeuzeplein, in meters?",
+    "answer": 87,
+    "source": "KU Leuven"
+  },
+  {
+    "id": "leu-006",
+    "category": "leuven",
+    "text": "Which year does Stella Artois put on its label as the start of its brewing history in Leuven?",
+    "answer": 1366,
+    "source": "AB InBev"
+  },
+  {
+    "id": "leu-007",
+    "category": "leuven",
+    "text": "In what year was the university in Leuven split into a Dutch-speaking and a French-speaking university?",
+    "answer": 1968,
+    "source": "Wikipedia: Leuven Vlaams"
+  },
+  {
+    "id": "leu-008",
+    "category": "leuven",
+    "text": "In what year was Fonske, the statue on the Rector De Somerplein, unveiled?",
+    "answer": 1975,
+    "source": "Visit Leuven"
+  },
+  {
+    "id": "leu-009",
+    "category": "leuven",
+    "text": "In what year did Erasmus help found the Collegium Trilingue in Leuven?",
+    "answer": 1517,
+    "source": "Wikipedia: Collegium Trilingue"
+  },
+  {
+    "id": "leu-010",
+    "category": "leuven",
+    "text": "In what year did KU Leuven professor Georges Lemaître publish his paper on the expanding universe?",
+    "answer": 1927,
+    "source": "Wikipedia: Georges Lemaître"
+  },
+  {
+    "id": "leu-011",
+    "category": "leuven",
+    "text": "In what year did Leuven's Groot Begijnhof become a UNESCO World Heritage Site?",
+    "answer": 1998,
+    "source": "UNESCO"
+  },
+  {
+    "id": "leu-012",
+    "category": "leuven",
+    "text": "In what year was AB InBev, headquartered in Leuven, formed by InBev buying Anheuser-Busch?",
+    "answer": 2008,
+    "source": "AB InBev"
+  },
+  {
+    "id": "geo-001",
+    "category": "geography",
+    "text": "How many people lived in the Cayman Islands at the 2021 census? (in thousands)",
+    "answer": 71.105,
+    "source": "Cayman Islands Economics and Statistics Office",
+    "as_of": "2021"
+  },
+  {
+    "id": "geo-002",
+    "category": "geography",
+    "text": "What was the world population in mid-2024 according to the UN? (in millions)",
+    "answer": 8162,
+    "source": "UN World Population Prospects 2024",
+    "as_of": "2024"
+  },
+  {
+    "id": "geo-003",
+    "category": "geography",
+    "text": "What was the population of Iceland on 1 January 2024? (in thousands)",
+    "answer": 383.726,
+    "source": "Statistics Iceland",
+    "as_of": "1 January 2024"
+  },
+  {
+    "id": "geo-004",
+    "category": "geography",
+    "text": "What was the population of Luxembourg on 1 January 2024? (in thousands)",
+    "answer": 672.05,
+    "source": "STATEC",
+    "as_of": "1 January 2024"
+  },
+  {
+    "id": "geo-005",
+    "category": "geography",
+    "text": "How many member states does the United Nations have?",
+    "answer": 193,
+    "source": "United Nations",
+    "as_of": "2025"
+  },
+  {
+    "id": "geo-006",
+    "category": "geography",
+    "text": "How many countries are there in Africa (UN member states)?",
+    "answer": 54,
+    "source": "United Nations"
+  },
+  {
+    "id": "geo-007",
+    "category": "geography",
+    "text": "How high is Mount Everest, in meters?",
+    "answer": 8849,
+    "source": "China/Nepal survey 2020"
+  },
+  {
+    "id": "geo-008",
+    "category": "geography",
+    "text": "How tall is the Burj Khalifa, in meters?",
+    "answer": 828,
+    "source": "Burj Khalifa"
+  },
+  {
+    "id": "geo-009",
+    "category": "geography",
+    "text": "How tall is the Eiffel Tower including its antennas, in meters?",
+    "answer": 330,
+    "source": "Société d'Exploitation de la Tour Eiffel",
+    "as_of": "2022"
+  },
+  {
+    "id": "geo-010",
+    "category": "geography",
+    "text": "How tall is the Statue of Liberty from the ground to the tip of the torch, in meters?",
+    "answer": 93,
+    "source": "National Park Service"
+  },
+  {
+    "id": "geo-011",
+    "category": "geography",
+    "text": "How tall was the Great Pyramid of Giza when it was built, in meters?",
+    "answer": 146.6,
+    "source": "Wikipedia: Great Pyramid of Giza"
+  },
+  {
+    "id": "geo-012",
+    "category": "geography",
+    "text": "How long is the Nile, in km?",
+    "answer": 6650,
+    "source": "Wikipedia: Nile"
+  },
+  {
+    "id": "geo-013",
+    "category": "geography",
+    "text": "How long is the Volga, Europe's longest river, in km?",
+    "answer": 3530,
+    "source": "Wikipedia: Volga"
+  },
+  {
+    "id": "geo-014",
+    "category": "geography",
+    "text": "What is the area of Russia? (in millions of km²)",
+    "answer": 17.1,
+    "source": "Wikipedia: Russia"
+  },
+  {
+    "id": "geo-015",
+    "category": "geography",
+    "text": "What is the area of Luxembourg, in km²?",
+    "answer": 2586,
+    "source": "Wikipedia: Luxembourg"
+  },
+  {
+    "id": "geo-016",
+    "category": "geography",
+    "text": "How many time zones does France use, including its overseas territories?",
+    "answer": 12,
+    "source": "Wikipedia: Time in France"
+  },
+  {
+    "id": "geo-017",
+    "category": "geography",
+    "text": "How many official languages does the European Union have?",
+    "answer": 24,
+    "source": "European Union"
+  },
+  {
+    "id": "geo-018",
+    "category": "geography",
+    "text": "How many countries border Germany?",
+    "answer": 9,
+    "source": "Wikipedia: Germany"
+  },
+  {
+    "id": "geo-019",
+    "category": "geography",
+    "text": "How many cantons does Switzerland have?",
+    "answer": 26,
+    "source": "Swiss Confederation"
+  },
+  {
+    "id": "geo-020",
+    "category": "geography",
+    "text": "How deep is Lake Baikal at its deepest point, in meters?",
+    "answer": 1642,
+    "source": "Wikipedia: Lake Baikal"
+  },
+  {
+    "id": "geo-021",
+    "category": "geography",
+    "text": "How long is the Panama Canal, in km?",
+    "answer": 82,
+    "source": "Panama Canal Authority"
+  },
+  {
+    "id": "geo-022",
+    "category": "geography",
+    "text": "How long is the Channel Tunnel, in km?",
+    "answer": 50.45,
+    "source": "Getlink"
+  },
+  {
+    "id": "cul-001",
+    "category": "sports and culture",
+    "text": "What is Usain Bolt's 100 m world record, in seconds?",
+    "answer": 9.58,
+    "source": "World Athletics"
+  },
+  {
+    "id": "cul-002",
+    "category": "sports and culture",
+    "text": "What was Kelvin Kiptum's marathon world record (Chicago 2023), in seconds?",
+    "answer": 7235,
+    "source": "World Athletics"
+  },
+  {
+    "id": "cul-003",
+    "category": "sports and culture",
+    "text": "How long is a marathon, in km?",
+    "answer": 42.195,
+    "source": "World Athletics"
+  },
+  {
+    "id": "cul-004",
+    "category": "sports and culture",
+    "text": "How many Olympic medals did Michael Phelps win in total?",
+    "answer": 28,
+    "source": "IOC"
+  },
+  {
+    "id": "cul-005",
+    "category": "sports and culture",
+    "text": "How many Olympic gold medals did Michael Phelps win?",
+    "answer": 23,
+    "source": "IOC"
+  },
+  {
+    "id": "cul-006",
+    "category": "sports and culture",
+    "text": "How many Formula 1 races had Lewis Hamilton won by the end of 2024?",
+    "answer": 105,
+    "source": "Formula 1",
+    "as_of": "end of 2024"
+  },
+  {
+    "id": "cul-007",
+    "category": "sports and culture",
+    "text": "How many Ballon d'Or awards had Lionel Messi won by the end of 2024?",
+    "answer": 8,
+    "source": "France Football",
+    "as_of": "end of 2024"
+  },
+  {
+    "id": "cul-008",
+    "category": "sports and culture",
+    "text": "How many Grand Slam singles titles had Novak Djokovic won by the end of 2024?",
+    "answer": 24,
+    "source": "ATP",
+    "as_of": "end of 2024"
+  },
+  {
+    "id": "cul-009",
+    "category": "sports and culture",
+    "text": "How many teams play in the 2026 FIFA World Cup?",
+    "answer": 48,
+    "source": "FIFA"
+  },
+  {
+    "id": "cul-010",
+    "category": "sports and culture",
+    "text": "What is the maximum break in snooker?",
+    "answer": 147,
+    "source": "World Snooker"
+  },
+  {
+    "id": "cul-011",
+    "category": "sports and culture",
+    "text": "How many intersections are there on a standard 19×19 Go board?",
+    "answer": 361,
+    "source": "Calculation"
+  },
+  {
+    "id": "cul-012",
+    "category": "sports and culture",
+    "text": "How many cards are in a tarot deck?",
+    "answer": 78,
+    "source": "Wikipedia: Tarot"
+  },
+  {
+    "id": "cul-013",
+    "category": "sports and culture",
+    "text": "How many minutes of playing time does a regulation NBA game have?",
+    "answer": 48,
+    "source": "NBA"
+  },
+  {
+    "id": "cul-014",
+    "category": "sports and culture",
+    "text": "How high is a basketball hoop, in cm?",
+    "answer": 304.8,
+    "source": "FIBA"
+  },
+  {
+    "id": "cul-015",
+    "category": "sports and culture",
+    "text": "In what year were the first Wimbledon Championships held?",
+    "answer": 1877,
+    "source": "Wimbledon"
+  },
+  {
+    "id": "cul-016",
+    "category": "sports and culture",
+    "text": "How much did Avatar (2009) earn at the worldwide box office? (in billions of USD)",
+    "answer": 2.92,
+    "source": "Box Office Mojo",
+    "as_of": "2024"
+  },
+  {
+    "id": "cul-017",
+    "category": "sports and culture",
+    "text": "How many episodes of Friends were made?",
+    "answer": 236,
+    "source": "Wikipedia: Friends"
+  },
+  {
+    "id": "cul-018",
+    "category": "sports and culture",
+    "text": "How many keys does a standard piano have?",
+    "answer": 88,
+    "source": "Wikipedia: Piano"
+  },
+  {
+    "id": "cul-019",
+    "category": "sports and culture",
+    "text": "How many McDonald's restaurants were there worldwide at the end of 2023? (in thousands)",
+    "answer": 41.822,
+    "source": "McDonald's annual report 2023",
+    "as_of": "end of 2023"
+  },
+  {
+    "id": "cul-020",
+    "category": "sports and culture",
+    "text": "In what year was the first iPhone released?",
+    "answer": 2007,
+    "source": "Apple"
+  },
+  {
+    "id": "cul-021",
+    "category": "sports and culture",
+    "text": "In what year did Tim Berners-Lee propose the World Wide Web at CERN?",
+    "answer": 1989,
+    "source": "CERN"
+  },
+  {
+    "id": "cul-022",
+    "category": "sports and culture",
+    "text": "How tall is the Mona Lisa painting, in cm?",
+    "answer": 77,
+    "source": "Louvre"
+  }
+]

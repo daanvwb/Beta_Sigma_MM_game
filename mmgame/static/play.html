@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1017">
+  <title>Beta Sigma Market Making</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="phone" id="main">
+    <div class="topbar">
+      <div>
+        <span class="dot" id="conn"></span><strong id="me-name"></strong>
+        <span class="muted small">· PIN <span id="pin" class="mono"></span></span>
+      </div>
+      <div>
+        <span class="muted small" id="round-label"></span>
+        <span class="timer" id="timer"></span>
+      </div>
+    </div>
+
+    <div class="banner" id="paused" hidden>Paused by the host</div>
+
+    <!-- Waiting in the lobby -->
+    <section id="lobby" hidden>
+      <div class="card center">
+        <h2 id="lobby-title">You're in!</h2>
+        <p class="muted" id="lobby-text">Waiting for the host to start the game…</p>
+      </div>
+      <div class="card">
+        <div class="spread"><h3>Players</h3><span class="muted" id="player-count"></span></div>
+        <div class="chips" id="lobby-players"></div>
+      </div>
+    </section>
+
+    <!-- A round is running -->
+    <section id="round" hidden>
+      <div class="card"><div class="question" id="question"></div></div>
+      <div class="card hint" id="hint"></div>
+      <div class="card">
+        <div class="market">
+          <div class="side bid" id="bid-box">
+            <div class="label">Best bid</div>
+            <div class="price" id="best-bid">–</div>
+            <div class="tag bid" id="best-bid-tag"></div>
+          </div>
+          <div class="side ask" id="ask-box">
+            <div class="label">Best ask</div>
+            <div class="price" id="best-ask">–</div>
+            <div class="tag ask" id="best-ask-tag"></div>
+          </div>
+        </div>
+        <p class="center small muted" id="last-trade"></p>
+      </div>
+
+      <div id="trading">
+        <div class="card trade-buttons">
+          <button class="sell" id="sell-btn">SELL 1<span class="price" id="sell-price">–</span></button>
+          <button class="buy" id="buy-btn">BUY 1<span class="price" id="buy-price">–</span></button>
+        </div>
+
+        <form class="card stack" id="quote-form" autocomplete="off">
+          <div class="spread">
+            <h3 style="margin:0">Your quote</h3>
+            <button type="button" class="small danger" id="pull-all">Pull all</button>
+          </div>
+          <div class="quote-grid">
+            <input id="bid-input" class="bid-input" inputmode="decimal" placeholder="Bid" enterkeyhint="send">
+            <input id="ask-input" class="ask-input" inputmode="decimal" placeholder="Ask" enterkeyhint="send">
+          </div>
+          <button class="primary block" type="submit">Send quote</button>
+          <div class="quote-grid">
+            <div class="my-quote"><span class="bid" id="my-bid">No bid</span><button type="button" class="small" id="pull-bid">Pull</button></div>
+            <div class="my-quote"><span class="ask" id="my-ask">No ask</span><button type="button" class="small" id="pull-ask">Pull</button></div>
+          </div>
+        </form>
+
+        <div class="card">
+          <div class="spread">
+            <div><div class="muted small">Position</div><div class="position" id="position">0</div></div>
+            <div style="text-align:right"><div class="muted small">Your trades</div><div class="position" id="trade-count">0</div></div>
+          </div>
+          <ul class="list tape" id="my-trades"></ul>
+        </div>
+      </div>
+
+      <div class="card center muted" id="watching" hidden></div>
+
+      <div class="card">
+        <h3>Recent trades</h3>
+        <ul class="list tape" id="tape"></ul>
+      </div>
+    </section>
+
+    <!-- Results between rounds -->
+    <section id="results" hidden>
+      <div class="card center">
+        <p class="muted small" id="result-question"></p>
+        <div class="muted">The answer</div>
+        <div class="big-number gold reveal" id="answer"></div>
+        <p class="small muted" id="answer-source"></p>
+        <p class="small" id="result-hint"></p>
+      </div>
+      <div class="card center" id="my-result"></div>
+      <div class="card stack" id="awards"></div>
+      <div class="card"><h3>Round ranking</h3><table id="ranking"></table></div>
+      <div class="card">
+        <div class="spread"><h3>Leaderboard</h3><span class="muted small" id="next-in"></span></div>
+        <table id="leaderboard"></table>
+      </div>
+    </section>
+
+    <!-- Game over -->
+    <section id="finished" hidden>
+      <div class="card center">
+        <h2>Game over</h2>
+        <p class="muted" id="ended-reason"></p>
+        <div class="big-number" id="my-final"></div>
+      </div>
+      <div class="card"><h3>Final leaderboard</h3><table id="final-leaderboard"></table></div>
+    </section>
+
+    <!-- Host controls (only for the host) -->
+    <section id="host" hidden>
+      <div class="card stack">
+        <div class="spread">
+          <h3 style="margin:0">Host controls</h3>
+          <a id="screen-link" target="_blank" class="small">Open big screen ↗</a>
+        </div>
+        <div class="stack" id="host-buttons"></div>
+        <p class="small muted" id="host-info"></p>
+      </div>
+
+      <div class="card" id="host-answer" hidden></div>
+
+      <form class="card stack" id="settings-form" hidden>
+        <h3>Game settings</h3>
+        <div class="row">
+          <div><label for="s-rounds">Rounds</label><input id="s-rounds" type="number" min="1" max="50"></div>
+          <div><label for="s-round">Round (s)</label><input id="s-round" type="number" min="30" max="1800"></div>
+        </div>
+        <div class="row">
+          <div><label for="s-hint">Hint after (s)</label><input id="s-hint" type="number" min="5" max="1795"></div>
+          <div><label for="s-break">Break (s)</label><input id="s-break" type="number" min="5" max="600"></div>
+        </div>
+        <button class="block" type="submit">Save settings</button>
+      </form>
+
+      <form class="card stack" id="question-form" hidden autocomplete="off">
+        <h3>Custom questions</h3>
+        <p class="small muted">Played before random questions, in this order. Only you see the answers. Give big answers a unit, e.g. "(in millions)".</p>
+        <textarea id="q-text" rows="2" maxlength="300" placeholder="e.g. How many bridges cross the Dijle in Leuven?"></textarea>
+        <div class="row">
+          <input id="q-answer" inputmode="decimal" placeholder="Answer">
+          <input id="q-source" placeholder="Source (optional)">
+        </div>
+        <button class="primary block" type="submit">Add question</button>
+        <ul class="list" id="q-list"></ul>
+      </form>
+
+      <div class="card">
+        <h3>Players</h3>
+        <ul class="list" id="host-players"></ul>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/static/play.js"></script>
+</body>
+</html>

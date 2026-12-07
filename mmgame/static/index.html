@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1017">
+  <title>Beta Sigma Market Making</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="phone">
+    <div class="brand" style="margin-top:1rem">Beta Sigma <span>Market Making</span></div>
+    <p class="muted">Make markets on Fermi estimates. Lowest points wins.</p>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="join" class="active">Join</button>
+      <button data-tab="host">Host</button>
+      <button data-tab="screen">Big screen</button>
+    </div>
+
+    <!-- Join a game -->
+    <form class="card stack" id="join-form" data-panel="join">
+      <div>
+        <label for="join-pin">Game PIN</label>
+        <input id="join-pin" class="pin-input" inputmode="numeric" maxlength="4" autocomplete="off" required>
+      </div>
+      <div>
+        <label for="join-name">Username</label>
+        <input id="join-name" maxlength="16" autocomplete="nickname" autocapitalize="off" required>
+      </div>
+      <button class="primary block" type="submit">Join game</button>
+    </form>
+
+    <!-- Host a game -->
+    <form class="card stack" id="host-form" data-panel="host" hidden>
+      <div>
+        <label for="host-name">Your username</label>
+        <input id="host-name" maxlength="16" autocomplete="nickname" autocapitalize="off" required>
+      </div>
+      <div>
+        <label>Host type</label>
+        <div class="segmented">
+          <label><input type="radio" name="host_type" value="playing" checked>Playing host<br><span class="small muted">You trade too</span></label>
+          <label><input type="radio" name="host_type" value="passive">Passive host<br><span class="small muted">You write questions</span></label>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="num-rounds">Rounds</label>
+          <input id="num-rounds" type="number" min="1" max="50" value="8">
+        </div>
+        <div>
+          <label for="round-seconds">Round (seconds)</label>
+          <input id="round-seconds" type="number" min="30" max="1800" value="180">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="hint-seconds">Hint after (seconds)</label>
+          <input id="hint-seconds" type="number" min="5" max="1795" value="90">
+        </div>
+        <div>
+          <label for="break-seconds">Break (seconds)</label>
+          <input id="break-seconds" type="number" min="5" max="600" value="30">
+        </div>
+      </div>
+      <button class="gold block" type="submit">Create game</button>
+      <p class="small muted">Then open the big screen on a laptop or projector with the PIN you get.</p>
+    </form>
+
+    <!-- Open the big screen -->
+    <form class="card stack" id="screen-form" data-panel="screen" hidden>
+      <div>
+        <label for="screen-pin">Game PIN</label>
+        <input id="screen-pin" class="pin-input" inputmode="numeric" maxlength="4" autocomplete="off" required>
+      </div>
+      <button class="primary block" type="submit">Open big screen</button>
+      <p class="small muted">Open this on the laptop connected to the projector. It shows the QR code, the market and the leaderboard.</p>
+    </form>
+
+    <p class="banner" id="notice" hidden></p>
+  </main>
+  <script type="module" src="/static/index.js"></script>
+</body>
+</html>
