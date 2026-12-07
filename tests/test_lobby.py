@@ -502,3 +502,48 @@ def test_unlimited_rounds_never_final():
 def test_total_rounds_bounds(bad):
     with pytest.raises(LobbyError):
         make_lobby(total_rounds=bad)
+
+
+def test_results_include_biggest_trade():
+    async def scenario():
+        lobby = make_lobby()
+        h = host(lobby)
+        ann, ben, cat = join(lobby, "Ann"), join(lobby, "Ben"), join(lobby, "Cat")
+        h.do(lobby, type="add_question", text="How many?", answer=100)
+        h.do(lobby, type="start_round")
+        ben.do(lobby, type="order", side="ask", price=80)
+        ann.do(lobby, type="order", side="bid", price=80)  # Ann buys at 80: +20 / Ben -20
+        cat.do(lobby, type="order", side="bid", price=110)
+        ben.do(lobby, type="order", side="ask", price=110)  # Ben sells at 110: +10 / Cat -10
+        await asyncio.sleep(0.4)
+        res = h.last("results")
+        assert res["trade_count"] == 2
+        assert res["biggest_trade"] == {
+            "buyer_id": "p1",
+            "buyer": "Ann",
+            "seller_id": "p2",
+            "seller": "Ben",
+            "price": "80",
+            "profit": "20",
+            "winner": "buyer",
+        }
+        # Each player can work out their own best/worst from their trades.
+        assert ben.last("you")["trades"] == [
+            {"side": "sell", "price": "80"},
+            {"side": "sell", "price": "110"},
+        ]
+
+    run(scenario())
+
+
+def test_no_trades_no_biggest_trade():
+    async def scenario():
+        lobby = make_lobby()
+        h = host(lobby)
+        join(lobby, "Ann")
+        h.do(lobby, type="start_round")
+        await asyncio.sleep(0.4)
+        assert h.last("results")["biggest_trade"] is None
+        assert h.last("results")["trade_count"] == 0
+
+    run(scenario())

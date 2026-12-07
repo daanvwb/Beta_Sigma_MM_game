@@ -1,10 +1,12 @@
 // Player screen: join -> wait -> trade -> results, driven by server messages.
 
-import { renderBook, renderTape } from "./book.js";
+import { renderTape } from "./book.js";
 import {
   answerText,
   hintText,
   renderLeaderboard,
+  renderMyTrades,
+  renderRoundHighlight,
   roundLabel,
   sourceText,
   winnerText,
@@ -212,15 +214,9 @@ function renderGame() {
     hint.className = "hint pending";
   }
 
+  // No order book on phones: it jumps around as orders come and go. The
+  // Buy/Sell buttons below show the best prices instead.
   const mine = { bid: you.bid ?? null, ask: you.ask ?? null };
-  renderBook($("#book"), state.book, mine, {
-    onPrice: participant ? (side, price) => {
-      // Tapping a level pre-fills the opposite side so it trades with that order.
-      const target = side === "ask" ? "#bid-price" : "#ask-price";
-      $(target).value = price;
-      $(target).focus();
-    } : undefined,
-  });
   renderTape($("#tape"), state.book?.tape);
 
   const bestBid = state.book?.best_bid;
@@ -274,6 +270,10 @@ function renderResults() {
   }
 
   renderLeaderboard($("#leaderboard"), r, state.me.player_id);
+  renderRoundHighlight($("#round-highlight"), r);
+  const myTrades = state.you && state.you.round_no === r.round_no ? state.you.trades : [];
+  $("#my-highlight").hidden = !state.me.player_id || !myRow;
+  if (state.me.player_id && myRow) renderMyTrades($("#my-highlight"), myTrades, r.answer);
   $("#next-text").hidden = state.me.is_host;
 }
 

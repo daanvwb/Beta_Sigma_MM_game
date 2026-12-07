@@ -8,6 +8,7 @@ import {
   answerText,
   hintText,
   renderLeaderboard,
+  renderRoundHighlight,
   roundLabel,
   sourceText,
   winnerText,
@@ -261,6 +262,7 @@ function renderResults() {
   $("#results-answer").textContent = answerText(r);
   $("#results-source").textContent = sourceText(r);
   renderLeaderboard($("#leaderboard"), r, state.me.player_id);
+  renderRoundHighlight($("#round-highlight"), r);
 }
 
 function renderQueue() {

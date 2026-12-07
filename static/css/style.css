@@ -316,3 +316,19 @@ fieldset { border: 0; padding: 0; margin: 0; }
 /* ---- fixed-length games ---------------------------------------------- */
 select { font: inherit; color: inherit; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.7rem 0.9rem; min-height: 2.9rem; width: 100%; }
 .final-banner { margin: 1rem 0 0; padding: 0.8rem 1rem; border-radius: var(--radius); background: rgba(91, 140, 255, 0.14); border: 1px solid var(--accent); font-size: 1.2rem; font-weight: 700; }
+
+/* ---- player trading without the order book ---------------------------- */
+.trade-grid.single { grid-template-columns: 1fr; max-width: 34rem; }
+
+/* ---- round highlights (best / worst trade) ---------------------------- */
+.highlights { display: grid; gap: 0.8rem; margin-top: 0.8rem; }
+@media (min-width: 46rem) { .highlights:has(> :nth-child(2):not([hidden])) { grid-template-columns: 1fr 1fr; } }
+.highlight-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.7rem 0.9rem; }
+.highlight-card p { margin: 0; }
+.highlight-title { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem !important; }
+.highlight-row { display: grid; grid-template-columns: 3.6rem 1fr auto; gap: 0.6rem; align-items: baseline; padding: 0.25rem 0; font-variant-numeric: tabular-nums; }
+.highlight-row + .highlight-row { border-top: 1px solid var(--line); }
+.highlight-row .tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.highlight-row strong { font-size: 1.1rem; }
+.host .highlight-row { font-size: 1.15rem; }
+.host .highlight-row strong { font-size: 1.35rem; }

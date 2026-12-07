@@ -664,9 +664,33 @@ class Lobby:
         )
         return msg
 
+    def _biggest_trade(self, rnd: Round) -> Message | None:
+        """The round's biggest trade: furthest from the answer (earliest wins a tie).
+
+        Every trade is zero-sum, so this is both the best trade (for the winner)
+        and the worst (for the loser).
+        """
+        trades = rnd.book.trades
+        if not trades:
+            return None
+        answer = rnd.question.answer
+        t = max(trades, key=lambda tr: (abs(answer - tr.price), -tr.trade_id))
+        profit = abs(answer - t.price)
+        return {
+            "buyer_id": t.buyer_id,
+            "buyer": self.names.get(t.buyer_id, "?"),
+            "seller_id": t.seller_id,
+            "seller": self.names.get(t.seller_id, "?"),
+            "price": format_price(t.price),
+            "profit": format_price(profit),
+            "winner": "buyer" if answer > t.price else "seller" if answer < t.price else None,
+        }
+
     def _results_msg(self, rnd: Round, scores: list[Any]) -> Message:
         q = rnd.question
         return {
+            "biggest_trade": self._biggest_trade(rnd),
+            "trade_count": len(rnd.book.trades),
             "type": "results",
             "round_no": rnd.number,
             "total_rounds": self.total_rounds,
