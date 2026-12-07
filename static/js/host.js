@@ -4,7 +4,14 @@
 
 import { renderBook, renderTape } from "./book.js";
 import { MarketChart } from "./chart.js";
-import { answerText, hintText, renderLeaderboard, sourceText } from "./results.js";
+import {
+  answerText,
+  hintText,
+  renderLeaderboard,
+  roundLabel,
+  sourceText,
+  winnerText,
+} from "./results.js";
 import { $, GameSocket, el, formatClock, questionText, storage, toast } from "./ws.js";
 
 const code = decodeURIComponent(location.pathname.split("/").filter(Boolean).pop() || "").toUpperCase();
@@ -57,7 +64,14 @@ function handle(msg) {
       break;
     case "lobby":
       state.lobby = msg;
-      if (msg.state === "waiting") state.results = null;
+      if (msg.state === "waiting") {
+        // Before the first round, or after a new game was started.
+        state.results = null;
+        state.round = null;
+        state.hint = null;
+        state.book = null;
+        chart.reset();
+      }
       break;
     case "round":
       if (!state.round || state.round.round_no !== msg.round_no) {
@@ -173,6 +187,10 @@ function renderLobby() {
   const players = state.lobby.players;
   $("#lobby-title").textContent = players.length ? "Scan to join" : "Scan the QR code to join";
   $("#start-round").disabled = players.length === 0;
+  const total = state.lobby.total_rounds;
+  $("#game-length").textContent = total
+    ? `${total} round${total === 1 ? "" : "s"} · lowest total points wins`
+    : "Unlimited rounds · lowest total points wins";
   $("#start-hint").textContent = players.length ? "" : "Waiting for the first player…";
 }
 
@@ -208,7 +226,7 @@ function playerItem(p) {
 
 function renderRound() {
   const round = state.round;
-  $("#round-no").textContent = `Round ${round.round_no}`;
+  $("#round-no").textContent = roundLabel(round.round_no, round.total_rounds);
   $("#question").textContent = questionText(round.question);
 
   const hint = $("#hint");
@@ -233,7 +251,12 @@ function renderRound() {
 
 function renderResults() {
   const r = state.results;
-  $("#results-round").textContent = `Round ${r.round_no} results`;
+  $("#results-round").textContent = `${roundLabel(r.round_no, r.total_rounds)} results`;
+  $("#final-banner").hidden = !r.final;
+  $("#final-banner").textContent = r.final ? `Game over. ${winnerText(r)}` : "";
+  $("#results-heading").textContent = r.final ? "Final standings" : "Leaderboard";
+  $("#next-round").hidden = r.final;
+  $("#new-game").hidden = !r.final;
   $("#results-question").textContent = questionText(r.question);
   $("#results-answer").textContent = answerText(r);
   $("#results-source").textContent = sourceText(r);
@@ -295,6 +318,11 @@ setInterval(tick, 250);
 
 // ---------------------------------------------------------------- actions
 
+$("#new-game").addEventListener("click", () => {
+  if (confirm("Start a new game? The leaderboard goes back to zero; players stay.")) {
+    socket.send({ type: "new_game" });
+  }
+});
 for (const button of document.querySelectorAll(".start-round")) {
   button.addEventListener("click", () => socket.send({ type: "start_round" }));
 }

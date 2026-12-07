@@ -22,6 +22,17 @@ leaderboard. **Lower points are better.**
 3. Each player picks a **username** and joins the lobby.
 4. The host decides when the game starts.
 
+## Game length
+
+- When creating the lobby, the host picks the **number of rounds**: 5, 10
+  (default), 15, 20, or unlimited. Each round is one question.
+- Rounds are shown as "Round 3 of 10". After the last round the results screen
+  shows the **final standings** and the winner (fewest total points).
+- The host can then **start a new game** in the same lobby: the leaderboard
+  goes back to zero, the players stay, and questions already played in this
+  lobby are not repeated.
+- With unlimited rounds, the host simply stops starting new rounds.
+
 ## Host types
 
 A host who writes the questions knows the answers, so they can't also trade on

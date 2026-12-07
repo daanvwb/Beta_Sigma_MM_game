@@ -27,6 +27,7 @@ OUTBOX_LIMIT = 500  # queued messages per connection before we drop a slow clien
 class CreateLobby(BaseModel):
     host_type: Literal["passive", "playing"]
     host_name: str | None = Field(default=None, max_length=100)
+    rounds: int | None = Field(default=None, ge=1, le=100)  # None = unlimited
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -84,7 +85,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.post("/api/lobbies")
     def create_lobby(body: CreateLobby) -> dict[str, str | None]:
         try:
-            lobby = manager.create(HostType(body.host_type), body.host_name)
+            lobby = manager.create(HostType(body.host_type), body.host_name, body.rounds)
         except LobbyError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from None
         player = lobby.players.get(lobby.host_player_id or "")
@@ -95,7 +96,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         }
 
     @app.get("/api/lobbies/{code}")
-    def get_lobby(code: str, request: Request) -> dict[str, str | int]:
+    def get_lobby(code: str, request: Request) -> dict[str, str | int | None]:
         lobby = manager.get(code)
         if lobby is None:
             raise HTTPException(status_code=404, detail="Lobby not found.")
@@ -104,6 +105,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "host_type": lobby.host_type.value,
             "state": lobby.state.value,
             "players": len(lobby.players),
+            "total_rounds": lobby.total_rounds,
             "join_url": join_url(request, lobby.code),
         }
 

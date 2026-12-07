@@ -10,6 +10,7 @@ Client -> server (validated here):
   add_question   {text, unit?, answer}          passive host only
   remove_question{id}                           passive host only
   kick           {player_id}                    host only
+  new_game       {}                             host only; after the last round
   ping           {t?}                           clock sync; answered with pong
 
 Server -> client (built in lobby.py):
@@ -71,13 +72,17 @@ class Kick(_Msg):
     player_id: str
 
 
+class NewGame(_Msg):
+    type: Literal["new_game"]
+
+
 class Ping(_Msg):
     type: Literal["ping"]
     t: float | None = None
 
 
 ClientMessage = Annotated[
-    Hello | PlaceOrder | Cancel | StartRound | AddQuestion | RemoveQuestion | Kick | Ping,
+    Hello | PlaceOrder | Cancel | StartRound | AddQuestion | RemoveQuestion | Kick | NewGame | Ping,
     Field(discriminator="type"),
 ]
 _adapter: TypeAdapter[ClientMessage] = TypeAdapter(ClientMessage)

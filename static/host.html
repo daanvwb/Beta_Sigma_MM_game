@@ -29,6 +29,7 @@
       <!-- Waiting / between rounds: players + controls -->
       <div id="view-lobby" hidden>
         <h1 id="lobby-title">Scan to join</h1>
+        <p class="muted" id="game-length"></p>
         <div class="controls">
           <button type="button" class="primary start-round" id="start-round">Start round</button>
           <span class="muted" id="start-hint"></span>
@@ -65,12 +66,14 @@
           <p class="answer">Answer: <strong id="results-answer"></strong></p>
           <p class="muted small" id="results-source"></p>
         </section>
+        <p class="final-banner" id="final-banner" hidden></p>
         <h2>How the market moved</h2>
         <div class="chart-slot" id="results-chart-slot"></div>
         <div class="controls">
-          <button type="button" class="primary start-round">Next round</button>
+          <button type="button" class="primary start-round" id="next-round">Next round</button>
+          <button type="button" class="primary new-game" id="new-game" hidden>Start a new game</button>
         </div>
-        <h2>Leaderboard</h2>
+        <h2 id="results-heading">Leaderboard</h2>
         <div class="table-wrap">
           <table class="leaderboard big-table">
             <thead>

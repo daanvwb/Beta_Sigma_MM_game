@@ -24,6 +24,7 @@ from app.protocol import (
     Cancel,
     Hello,
     Kick,
+    NewGame,
     Ping,
     PlaceOrder,
     ProtocolError,
@@ -39,6 +40,7 @@ Message = dict[str, Any]
 CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"  # no 0/O, 1/I/L
 CODE_LENGTH = 5
 MAX_NAME = 20
+MAX_ROUNDS = 100  # upper bound for a fixed-length game
 TAPE_LENGTH = 20
 MAX_QUOTE_POINTS = 5000  # per round; beyond this the last point is overwritten
 
@@ -152,9 +154,14 @@ class Lobby:
         settings: Settings,
         *,
         host_name: str | None = None,
+        total_rounds: int | None = None,
         clock: Callable[[], float] = now,
     ) -> None:
+        if total_rounds is not None and not 1 <= total_rounds <= MAX_ROUNDS:
+            raise LobbyError(f"Number of rounds must be between 1 and {MAX_ROUNDS}.")
         self.code = code
+        self.total_rounds = total_rounds  # None = unlimited
+        self.games_played = 0  # completed fixed-length games in this lobby
         self.host_type = HostType(host_type)
         self.questions = questions
         self.settings = settings
@@ -297,6 +304,9 @@ class Lobby:
             case Kick():
                 self._require_host(conn)
                 self.kick(msg.player_id)
+            case NewGame():
+                self._require_host(conn)
+                self.new_game()
 
     def _require_host(self, conn: Connection) -> None:
         if not conn.is_host:
@@ -360,9 +370,35 @@ class Lobby:
     # Round lifecycle
     # ------------------------------------------------------------------
 
+    @property
+    def game_over(self) -> bool:
+        """A fixed-length game has played its last round."""
+        return (
+            self.total_rounds is not None
+            and self.leaderboard.rounds_played >= self.total_rounds
+            and self.state is LobbyState.RESULTS
+        )
+
+    def new_game(self) -> None:
+        """Start over: fresh leaderboard, same players and lobby, no repeated questions."""
+        if self.state is LobbyState.ROUND:
+            raise LobbyError("Wait for the current round to finish.")
+        self.leaderboard = Leaderboard()
+        for pid in self.players:
+            self.leaderboard.add_player(pid)
+        self.round = None
+        self.last_results = None
+        self.state = LobbyState.WAITING
+        self.games_played += 1
+        for pid in self.players:
+            self._send_you(pid)
+        self._broadcast_lobby()
+
     def start_round(self) -> Round:
         if self.state is LobbyState.ROUND:
             raise LobbyError("A round is already running.")
+        if self.game_over:
+            raise LobbyError("That was the last round. Start a new game to play again.")
         participants = list(self.players)
         if not participants:
             raise LobbyError("Wait for at least one player to join.")
@@ -513,6 +549,8 @@ class Lobby:
             "state": self.state.value,
             "round_no": self.round.number if self.round else 0,
             "rounds_played": self.leaderboard.rounds_played,
+            "total_rounds": self.total_rounds,
+            "game_over": self.game_over,
             "host_connected": any(c.is_host for c in self.conns),
             "players": [
                 {
@@ -533,6 +571,7 @@ class Lobby:
         msg: Message = {
             "type": "round",
             "round_no": rnd.number,
+            "total_rounds": self.total_rounds,
             "question": {"text": q.text, "unit": q.unit},
             "server_now": self.clock(),
             "started_at": rnd.started_at,
@@ -630,6 +669,8 @@ class Lobby:
         return {
             "type": "results",
             "round_no": rnd.number,
+            "total_rounds": self.total_rounds,
+            "final": self.total_rounds is not None and rnd.number >= self.total_rounds,
             "question": {"text": q.text, "unit": q.unit},
             "answer": format_price(q.answer),
             "source": q.source,
@@ -691,7 +732,12 @@ class LobbyManager:
     def get(self, code: str) -> Lobby | None:
         return self.lobbies.get(code.strip().upper())
 
-    def create(self, host_type: HostType, host_name: str | None = None) -> Lobby:
+    def create(
+        self,
+        host_type: HostType,
+        host_name: str | None = None,
+        total_rounds: int | None = None,
+    ) -> Lobby:
         self.cleanup()
         if len(self.lobbies) >= self.settings.max_lobbies:
             raise LobbyError("The server is full. Try again later.")
@@ -702,6 +748,7 @@ class LobbyManager:
             QuestionQueue(self.bank),
             self.settings,
             host_name=host_name,
+            total_rounds=total_rounds,
             clock=self.clock,
         )
         self.lobbies[code] = lobby

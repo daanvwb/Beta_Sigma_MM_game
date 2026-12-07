@@ -427,3 +427,78 @@ def test_history_survives_into_results_but_not_closing_cancels():
         assert again.last("history")["quotes"][0][2] == "120"
 
     run(scenario())
+
+
+def test_fixed_number_of_rounds_and_new_game():
+    async def scenario():
+        lobby = make_lobby(total_rounds=2)
+        h = host(lobby)
+        alice = join(lobby, "Alice")
+        assert h.last("lobby")["total_rounds"] == 2 and not h.last("lobby")["game_over"]
+
+        h.do(lobby, type="start_round")
+        assert alice.last("round")["total_rounds"] == 2
+        await asyncio.sleep(0.4)
+        assert alice.last("results")["final"] is False
+        assert not h.last("lobby")["game_over"]
+
+        h.do(lobby, type="start_round")
+        await asyncio.sleep(0.4)
+        res = alice.last("results")
+        assert res["round_no"] == 2 and res["final"] is True
+        assert h.last("lobby")["game_over"] is True
+
+        h.do(lobby, type="start_round")
+        assert "last round" in h.last("error")["message"]
+        alice.do(lobby, type="new_game")
+        assert alice.last("error")["message"] == "Only the host can do that."
+
+        h.do(lobby, type="new_game")
+        info = alice.last("lobby")
+        assert info["state"] == "waiting" and info["rounds_played"] == 0
+        assert not info["game_over"] and info["round_no"] == 0
+        assert lobby.games_played == 1
+
+        # Questions don't repeat across games in the same lobby: the bank only has 2.
+        h.do(lobby, type="start_round")
+        assert "No questions left" in h.last("error")["message"]
+
+    run(scenario())
+
+
+def test_new_game_resets_leaderboard_but_keeps_players():
+    async def scenario():
+        lobby = make_lobby(total_rounds=1)
+        h = host(lobby)
+        join(lobby, "Alice")
+        join(lobby, "Bob")
+        h.do(lobby, type="start_round")
+        await asyncio.sleep(0.4)
+        assert lobby.leaderboard.rounds_played == 1
+        h.do(lobby, type="new_game")
+        assert lobby.leaderboard.rounds_played == 0
+        assert sorted(r.player_id for r in lobby.leaderboard.rows()) == ["p1", "p2"]
+        assert all(r.total_points == 0 for r in lobby.leaderboard.rows())
+        assert [p["name"] for p in h.last("lobby")["players"]] == ["Alice", "Bob"]
+
+    run(scenario())
+
+
+def test_unlimited_rounds_never_final():
+    async def scenario():
+        lobby = make_lobby()
+        h = host(lobby)
+        join(lobby, "Alice")
+        h.do(lobby, type="start_round")
+        await asyncio.sleep(0.4)
+        res = h.last("results")
+        assert res["total_rounds"] is None and res["final"] is False
+        assert h.last("lobby")["game_over"] is False
+
+    run(scenario())
+
+
+@pytest.mark.parametrize("bad", [0, 101])
+def test_total_rounds_bounds(bad):
+    with pytest.raises(LobbyError):
+        make_lobby(total_rounds=bad)

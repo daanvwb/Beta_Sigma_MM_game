@@ -31,6 +31,16 @@
           <span>Host only<small>Write your own questions. You run the game but don't trade.</small></span>
         </label>
       </fieldset>
+      <div class="stack">
+        <label for="rounds">Number of rounds</label>
+        <select id="rounds">
+          <option value="5">5 rounds</option>
+          <option value="10" selected>10 rounds</option>
+          <option value="15">15 rounds</option>
+          <option value="20">20 rounds</option>
+          <option value="">Unlimited</option>
+        </select>
+      </div>
       <div class="stack" id="host-name-row">
         <label for="host-name">Your username</label>
         <input id="host-name" maxlength="20" autocapitalize="off" spellcheck="false" placeholder="e.g. Alice">
@@ -66,7 +76,11 @@
         const response = await fetch("/api/lobbies", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ host_type: type, host_name: type === "playing" ? name : null }),
+          body: JSON.stringify({
+            host_type: type,
+            host_name: type === "playing" ? name : null,
+            rounds: document.getElementById("rounds").value ? Number(document.getElementById("rounds").value) : null,
+          }),
         });
         const data = await response.json();
         if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Could not create the lobby.");

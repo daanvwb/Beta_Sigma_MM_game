@@ -34,6 +34,7 @@ def test_create_and_lookup_lobby(client):
         "host_type": "passive",
         "state": "waiting",
         "players": 0,
+        "total_rounds": None,
         "join_url": f"http://testserver/j/{code}",
     }
     assert client.get("/api/lobbies/ZZZZZ").status_code == 404
@@ -98,4 +99,14 @@ def test_public_url_used_for_join_link():
         code = c.post("/api/lobbies", json={"host_type": "passive"}).json()["code"]
         assert c.get(f"/api/lobbies/{code}").json()["join_url"] == (
             f"https://mm.example.test/j/{code}"
+        )
+
+
+def test_create_lobby_with_fixed_rounds(client):
+    r = client.post("/api/lobbies", json={"host_type": "passive", "rounds": 10})
+    assert client.get(f"/api/lobbies/{r.json()['code']}").json()["total_rounds"] == 10
+    for bad in (0, 101, "ten"):
+        assert (
+            client.post("/api/lobbies", json={"host_type": "passive", "rounds": bad}).status_code
+            == 422
         )

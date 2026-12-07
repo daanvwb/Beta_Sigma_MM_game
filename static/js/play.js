@@ -1,7 +1,14 @@
 // Player screen: join -> wait -> trade -> results, driven by server messages.
 
 import { renderBook, renderTape } from "./book.js";
-import { answerText, hintText, renderLeaderboard, sourceText } from "./results.js";
+import {
+  answerText,
+  hintText,
+  renderLeaderboard,
+  roundLabel,
+  sourceText,
+  winnerText,
+} from "./results.js";
 import {
   $,
   GameSocket,
@@ -60,7 +67,13 @@ function handle(msg) {
       break;
     case "lobby":
       state.lobby = msg;
-      if (msg.state === "waiting") state.results = null;
+      if (msg.state === "waiting") {
+        // Before the first round, or after the host started a new game.
+        state.results = null;
+        state.round = null;
+        state.hint = null;
+        state.book = null;
+      }
       break;
     case "round":
       if (!state.round || state.round.round_no !== msg.round_no) {
@@ -172,9 +185,10 @@ function renderWait() {
       ),
     ),
   );
-  $("#wait-text").textContent = state.me.is_host
-    ? "Start the first round when everyone has joined."
-    : "Waiting for the host to start the game…";
+  const total = state.lobby.total_rounds;
+  const length = total ? ` This game has ${total} round${total === 1 ? "" : "s"}.` : "";
+  $("#wait-text").textContent =
+    (state.me.is_host ? "Start the first round when everyone has joined." : "Waiting for the host to start the game…") + length;
 }
 
 function renderGame() {
@@ -182,7 +196,7 @@ function renderGame() {
   const you = state.you || {};
   const participant = round.participant && you.participant !== false;
 
-  $("#round-no").textContent = `Round ${round.round_no}`;
+  $("#round-no").textContent = roundLabel(round.round_no, round.total_rounds);
   $("#question").textContent = questionText(round.question);
   $("#spectating").hidden = participant;
   $("#order-panel").classList.toggle("disabled", !participant);
@@ -236,7 +250,15 @@ function renderGame() {
 
 function renderResults() {
   const r = state.results;
-  $("#results-round").textContent = `Round ${r.round_no} results`;
+  $("#results-round").textContent = `${roundLabel(r.round_no, r.total_rounds)} results`;
+  $("#final-banner").hidden = !r.final;
+  $("#final-banner").textContent = r.final ? `Game over. ${winnerText(r)}` : "";
+  $("#results-heading").textContent = r.final ? "Final standings" : "Leaderboard";
+  $("#next-round").hidden = r.final;
+  $("#new-game").hidden = !r.final;
+  $("#next-text").textContent = r.final
+    ? "Game over. The host can start a new game."
+    : "Waiting for the host to start the next round…";
   $("#results-question").textContent = questionText(r.question);
   $("#results-answer").textContent = answerText(r);
   $("#results-source").textContent = sourceText(r);
@@ -302,6 +324,9 @@ $("#hit-bid").addEventListener("click", () => state.book?.best_bid && sendOrder(
 for (const button of document.querySelectorAll(".order-row .cancel")) {
   button.addEventListener("click", () => socket.send({ type: "cancel", side: button.dataset.side }));
 }
+$("#new-game").addEventListener("click", () => {
+  if (confirm("Start a new game? The leaderboard goes back to zero.")) socket.send({ type: "new_game" });
+});
 for (const button of document.querySelectorAll(".start-round")) {
   button.addEventListener("click", () => socket.send({ type: "start_round" }));
 }

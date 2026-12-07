@@ -39,3 +39,16 @@ export function hintText(hint) {
   const hi = hint.best_ask ?? "no asks";
   return `Hint: the answer is ${hint.hint.toUpperCase()} the market (${lo} – ${hi} at 1:00)`;
 }
+
+/** "Round 3" or "Round 3 of 10". */
+export function roundLabel(roundNo, totalRounds) {
+  return totalRounds ? `Round ${roundNo} of ${totalRounds}` : `Round ${roundNo}`;
+}
+
+/** "Alice wins!" / "Alice and Bob share first place!" for a final results message. */
+export function winnerText(results) {
+  const winners = results.leaderboard.filter((row) => row.standing === 1).map((row) => row.name);
+  if (winners.length === 0) return "";
+  if (winners.length === 1) return `${winners[0]} wins!`;
+  return `${winners.slice(0, -1).join(", ")} and ${winners[winners.length - 1]} share first place!`;
+}
