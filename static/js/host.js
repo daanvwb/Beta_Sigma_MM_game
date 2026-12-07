@@ -109,6 +109,9 @@ function handle(msg) {
       }
       state.queue = msg;
       break;
+    case "skipped":
+      toast(`Question skipped. The answer was ${answerText(msg)}.`, "info");
+      return;
     case "error":
       if (msg.fatal) {
         socket.stop();
@@ -325,6 +328,13 @@ $("#new-game").addEventListener("click", () => {
     socket.send({ type: "new_game" });
   }
 });
+for (const button of document.querySelectorAll(".skip-round")) {
+  button.addEventListener("click", () => {
+    if (confirm("Skip this question? Its trades are cancelled, nobody scores, and it doesn't count as a round.")) {
+      socket.send({ type: "skip_round" });
+    }
+  });
+}
 for (const button of document.querySelectorAll(".start-round")) {
   button.addEventListener("click", () => socket.send({ type: "start_round" }));
 }

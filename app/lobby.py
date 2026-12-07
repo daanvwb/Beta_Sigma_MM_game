@@ -29,6 +29,7 @@ from app.protocol import (
     PlaceOrder,
     ProtocolError,
     RemoveQuestion,
+    SkipRound,
     StartRound,
     parse_client_message,
 )
@@ -175,6 +176,8 @@ class Lobby:
         self.round: Round | None = None
         self.leaderboard = Leaderboard()
         self.last_results: Message | None = None
+        # What was on screen before the current round, restored if it is skipped.
+        self._before_round: tuple[Round | None, Message | None, LobbyState] | None = None
         self.conns: set[Connection] = set()
         self.host_player_id: str | None = None
         self.last_activity = clock()
@@ -316,6 +319,9 @@ class Lobby:
             case NewGame():
                 self._require_host(conn)
                 self.new_game()
+            case SkipRound():
+                self._require_host(conn)
+                self.skip_round()
 
     def _require_host(self, conn: Connection) -> None:
         if not conn.is_host:
@@ -421,6 +427,7 @@ class Lobby:
             hint_at=t0 + self.settings.hint_seconds,
             ends_at=t0 + self.settings.round_seconds,
         )
+        self._before_round = (self.round, self.last_results, self.state)
         self.round = rnd
         self.state = LobbyState.ROUND
         self.last_results = None
@@ -434,6 +441,34 @@ class Lobby:
         if self.host_type is HostType.PASSIVE:
             self._send_queue()
         return rnd
+
+    def skip_round(self) -> None:
+        """Void the running round: trades are undone, nobody scores, it doesn't count."""
+        rnd = self.round
+        if rnd is None or rnd.closed or self.state is not LobbyState.ROUND:
+            raise LobbyError("No round is running.")
+        rnd.closed = True
+        if rnd.task and rnd.task is not asyncio.current_task():
+            rnd.task.cancel()
+        if self._book_flush is not None:
+            self._book_flush.cancel()
+            self._book_flush = None
+        self.round, self.last_results, self.state = self._before_round or (
+            None,
+            None,
+            LobbyState.WAITING,
+        )
+        self._before_round = None
+        q = rnd.question
+        notice = {
+            "type": "skipped",
+            "round_no": rnd.number,
+            "question": {"text": q.text, "unit": q.unit},
+            "answer": format_price(q.answer),
+        }
+        for conn in list(self.conns):
+            conn.send(notice)
+            self._send_snapshot(conn)
 
     async def _run_clock(self, rnd: Round) -> None:
         await asyncio.sleep(max(0.0, rnd.hint_at - self.clock()))

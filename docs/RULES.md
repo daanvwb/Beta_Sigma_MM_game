@@ -91,6 +91,11 @@ The hint uses the best bid and ask at exactly 1:00. A player can shape the
 hint with their own quotes just before 1:00, for example by quoting tightly
 around their own guess. That's intentional and part of the game.
 
+**Skipping a question:** if a question turns out to be trivial, the host can
+**skip** it at any time during the round. The round is cancelled: its trades
+don't count, nobody gets points, it doesn't use up one of the game's rounds,
+and everyone is told the answer. The question won't come up again in the lobby.
+
 **Empty or one-sided book at 1:00:** a missing side counts as unbounded, and a
 true value equal to the best bid or ask counts as inside. So with no asks,
 "inside" means *at or above the best bid*; with no bids, *at or below the best
@@ -159,7 +164,7 @@ A player's P&L for the round is the sum over all of their trades.
 ## Screens
 
 - **Lobby:** a QR code and join link, the list of joined players, and the
-  host's start button. A passive host also sees the custom question queue.
+  host's start button (plus a skip button during a round). A passive host also sees the custom question queue.
 - **Game:** the question, a countdown timer, the live order book, controls
   for placing orders, the player's own position, and the hint once it
   appears.

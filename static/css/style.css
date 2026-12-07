@@ -199,6 +199,8 @@ tr.me td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
 
 .controls { display: flex; align-items: center; gap: 1rem; margin: 1rem 0; flex-wrap: wrap; }
 .controls button { min-width: 12rem; min-height: 3.2rem; font-size: 1.1rem; }
+.round-controls { margin: 0.5rem 0; }
+.round-controls button { min-width: 0; min-height: 2.4rem; padding: 0.3rem 0.9rem; font-size: 0.9rem; color: var(--muted); }
 
 .host-players .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .host-players li .badge { margin-left: auto; }

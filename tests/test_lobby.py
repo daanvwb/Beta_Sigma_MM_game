@@ -585,3 +585,59 @@ def test_no_trades_no_biggest_trade():
         assert h.last("results")["trade_count"] == 0
 
     run(scenario())
+
+
+# ---- skipping a round -------------------------------------------------------
+
+
+def test_skip_first_round_voids_it_and_goes_back_to_waiting():
+    async def scenario():
+        lobby = make_lobby(total_rounds=5)
+        h = host(lobby)
+        alice, bob = join(lobby, "Alice"), join(lobby, "Bob")
+        h.do(lobby, type="add_question", text="Trivial?", answer=7)
+        h.do(lobby, type="start_round")
+        alice.do(lobby, type="order", side="bid", price="5")
+        bob.do(lobby, type="order", side="ask", price="5")  # a trade that gets voided
+        alice.do(lobby, type="skip_round")
+        assert alice.last("error")["message"] == "Only the host can do that."
+
+        h.do(lobby, type="skip_round")
+        assert lobby.state is LobbyState.WAITING and lobby.round is None
+        skipped = bob.last("skipped")
+        assert skipped["question"]["text"] == "Trivial?" and skipped["answer"] == "7"
+        assert bob.last("lobby")["state"] == "waiting" and bob.last("lobby")["rounds_played"] == 0
+        assert bob.last("you")["position"] == 0
+        await asyncio.sleep(0.4)  # the round clock was cancelled: no results arrive
+        assert not bob.all("results")
+
+        h.do(lobby, type="start_round")  # the next round is round 1 again, new question
+        assert h.last("round")["round_no"] == 1
+        assert h.last("round")["question"]["text"] != "Trivial?"
+        h.do(lobby, type="skip_round")
+        h.do(lobby, type="skip_round")
+        assert h.last("error")["message"] == "No round is running."
+        lobby.close()
+
+    run(scenario())
+
+
+def test_skip_later_round_restores_previous_results():
+    async def scenario():
+        lobby = make_lobby()
+        h = host(lobby)
+        alice = join(lobby, "Alice")
+        h.do(lobby, type="start_round")
+        await asyncio.sleep(0.4)
+        assert lobby.state is LobbyState.RESULTS
+        h.do(lobby, type="start_round")
+        assert h.last("round")["round_no"] == 2
+        h.do(lobby, type="skip_round")
+        assert lobby.state is LobbyState.RESULTS
+        assert alice.last("lobby")["state"] == "results"
+        assert alice.last("results")["round_no"] == 1
+        assert h.last("history")["round_no"] == 1  # host chart shows round 1 again
+        assert lobby.leaderboard.rounds_played == 1
+        lobby.close()
+
+    run(scenario())

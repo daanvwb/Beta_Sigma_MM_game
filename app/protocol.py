@@ -55,6 +55,10 @@ class StartRound(_Msg):
     type: Literal["start_round"]
 
 
+class SkipRound(_Msg):
+    type: Literal["skip_round"]
+
+
 class AddQuestion(_Msg):
     type: Literal["add_question"]
     text: str
@@ -82,7 +86,16 @@ class Ping(_Msg):
 
 
 ClientMessage = Annotated[
-    Hello | PlaceOrder | Cancel | StartRound | AddQuestion | RemoveQuestion | Kick | NewGame | Ping,
+    Hello
+    | PlaceOrder
+    | Cancel
+    | StartRound
+    | SkipRound
+    | AddQuestion
+    | RemoveQuestion
+    | Kick
+    | NewGame
+    | Ping,
     Field(discriminator="type"),
 ]
 _adapter: TypeAdapter[ClientMessage] = TypeAdapter(ClientMessage)
