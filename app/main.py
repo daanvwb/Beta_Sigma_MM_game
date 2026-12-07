@@ -44,6 +44,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.state.manager = manager
 
+    @app.middleware("http")
+    async def revalidate_pages_and_assets(request: Request, call_next):
+        """Make browsers check for a new version of pages and static files every time.
+
+        Without this, browsers guess a cache lifetime and can keep showing the
+        old page or script after a deploy. Unchanged files still come back as a
+        cheap 304 thanks to their ETag / Last-Modified.
+        """
+        response = await call_next(request)
+        path = request.url.path
+        if path == "/" or path.startswith(("/j/", "/host/", "/static/")):
+            response.headers["Cache-Control"] = "no-cache"
+        return response
+
     @app.get("/healthz")
     def healthz() -> dict[str, str]:
         """Liveness check used by the hosting platform."""
