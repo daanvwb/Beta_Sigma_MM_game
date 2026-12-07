@@ -20,16 +20,19 @@ leaderboard. **Lower points are better.**
 2. Players scan the QR code on their phone (or open the link on a computer)
    and land on the game website.
 3. Each player picks a **username** and joins the lobby. Usernames are 1–20
-   characters and **unique within the lobby** (ignoring upper/lower case).
+   characters and **unique within the lobby** (ignoring upper/lower case):
+   joining with a name that's already in the lobby rejoins as that player.
 4. The host decides when the game starts.
 5. **Joining mid-round:** a player who joins while a round is running watches
    it and plays from the next round. The round they missed counts as last
    place (see [Scoring](#scoring-and-leaderboard)).
 6. **Disconnects:** a player who loses connection (phone locked, network
    drop) keeps their position, P&L and resting orders, and is still ranked.
-   Reopening the page on the **same device and browser** puts them back in
-   as the same player. On a different device they would have to join under
-   a new username.
+   Reopening the page on the same device and browser puts them straight back
+   in. On any other device or browser, **joining with the same username**
+   puts them back in as the same player, with their position, orders and
+   points. (So anyone typing that name gets that player; the host can remove
+   an impostor. The playing host's own name can't be taken over.)
 7. The host can **remove** a player from the lobby. Their resting orders are
    cancelled and they disappear from the leaderboard.
 8. A lobby lives in the server's memory. It disappears when the server

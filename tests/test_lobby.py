@@ -86,11 +86,49 @@ def test_invalid_names(name):
     assert conn.all("error") and not conn.attached
 
 
-def test_duplicate_names_case_insensitive():
+def test_same_name_rejoins_as_the_same_player():
     lobby = make_lobby()
-    join(lobby, "Alice")
-    conn = join(lobby, "alice")
-    assert "taken" in conn.last("error")["message"]
+    first = join(lobby, "Alice")
+    again = join(lobby, "alice")  # other device, or the token was lost
+    assert again.last("welcome")["player_id"] == first.last("welcome")["player_id"]
+    assert again.last("welcome")["token"] == first.last("welcome")["token"]
+    assert again.last("welcome")["name"] == "Alice"
+    assert len(lobby.players) == 1
+    lobby.detach(first)
+    assert lobby.players[again.player_id].connected
+
+
+def test_rejoin_by_name_keeps_position_and_points():
+    async def scenario():
+        lobby = make_lobby()
+        h = host(lobby)
+        alice, bob = join(lobby, "Alice"), join(lobby, "Bob")
+        h.do(lobby, type="start_round")
+        alice.do(lobby, type="order", side="bid", price="90")
+        bob.do(lobby, type="order", side="ask", price="90")
+        lobby.detach(alice)
+        alice2 = join(lobby, "ALICE")
+        assert alice2.last("you")["position"] == 1
+        await asyncio.sleep(0.4)  # past the close
+        row = next(r for r in alice2.last("results")["leaderboard"] if r["name"] == "Alice")
+        assert not row["missed"] and row["round_pnl"] not in ("0", "0.00")
+
+    run(scenario())
+
+
+def test_cannot_take_the_playing_hosts_name():
+    lobby = make_lobby(HostType.PLAYING, host_name="Hank")
+    conn = join(lobby, "hank")
+    assert "host" in conn.last("error")["message"] and not conn.attached
+
+
+def test_kicked_player_can_rejoin_with_same_name():
+    lobby = make_lobby()
+    h = host(lobby)
+    alice = join(lobby, "Alice")
+    h.do(lobby, type="kick", player_id=alice.player_id)
+    again = join(lobby, "Alice")
+    assert again.attached and again.player_id != alice.player_id
 
 
 def test_invalid_json_and_message():

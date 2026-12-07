@@ -118,7 +118,7 @@ function onError(msg) {
     return;
   }
   if (!socket.welcomed) {
-    // The join was refused (name taken, stale token after a server restart, ...).
+    // The join was refused (host's name, lobby full, stale token after a restart, ...).
     socket.stop();
     storage.clearToken(code);
     showJoin(msg.message === "Pick a username." ? "" : msg.message);

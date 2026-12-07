@@ -212,7 +212,10 @@ class Lobby:
             player = self.players[self.host_player_id]
         elif hello.name is not None and not (is_host and self.host_type is HostType.PASSIVE):
             # A passive host writes the questions, so they can never trade.
-            player = self._add_player(clean_name(hello.name))
+            name = clean_name(hello.name)
+            # Rejoining under the same name (new browser, lost token, socket that
+            # never closed) takes the player back with their position and points.
+            player = self._player_named(name) or self._add_player(name)
         elif not is_host:
             raise LobbyError("Pick a username.")
 
@@ -256,9 +259,15 @@ class Lobby:
             conn.close()
         self.conns.clear()
 
+    def _player_named(self, name: str) -> Player | None:
+        for player in self.players.values():
+            if player.name.casefold() == name.casefold():
+                if player.id == self.host_player_id:
+                    raise LobbyError("That username is the host's. Pick another one.")
+                return player
+        return None
+
     def _add_player(self, name: str) -> Player:
-        if any(p.name.casefold() == name.casefold() for p in self.players.values()):
-            raise LobbyError("That username is taken in this lobby.")
         if len(self.players) >= self.settings.max_players:
             raise LobbyError("This lobby is full.")
         pid = f"p{self._next_player}"
